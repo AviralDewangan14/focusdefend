@@ -7,11 +7,11 @@
     "release_notes":  "FocusDefend v3.9.4: Clean verified build addressing all 68 CodeRabbit review findings across Kotlin engine, SQL migrations, outbox reconciliation, and screen lifecycle guards.",
     "downloadUrl":  "https://focusdefend.vercel.app/FocusDefend.apk",
     "apk_url":  "https://focusdefend.vercel.app/FocusDefend.apk",
-    "fileSize":  95039496,
-    "sha256":  "36bbd964b1a4804cbc69113e95a395eadd16f8162770e95bb778fe7a46939992",
-    "releaseDate":  "2026-11-28T16:50:00.000Z",
+    "fileSize":  95081415,
+    "sha256":  "a2b022271fcd84dcea0740d8a36bc896b0c3b9c6a4bdc0931fb260f7607051f3",
+    "releaseDate":  "2026-11-29T10:26:23.665Z",
     "version_name":  "3.9.4",
-    "apk_sha256":  "1cce98ebc15a534a06e658db037ab30e74c529f3f7f7f6049bba9f02a96345ca",
-    "file_size":  95039496,
-    "size":  95050446
+    "apk_sha256":  "a2b022271fcd84dcea0740d8a36bc896b0c3b9c6a4bdc0931fb260f7607051f3",
+    "file_size":  95081415,
+    "size":  95081415
 }

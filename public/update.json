@@ -1,17 +1,17 @@
-﻿{
-    "version":  "3.9.4",
-    "versionCode":  84,
-    "version_code":  84,
-    "buildNumber":  84,
-    "releaseNotes":  "FocusDefend v3.9.4: Clean verified build addressing all CodeRabbit review findings across Kotlin engine, SQL migrations, outbox reconciliation, and screen lifecycle guards.",
-    "release_notes":  "FocusDefend v3.9.4: Clean verified build addressing all CodeRabbit review findings across Kotlin engine, SQL migrations, outbox reconciliation, and screen lifecycle guards.",
-    "downloadUrl":  "https://focusdefend.vercel.app/FocusDefend.apk",
-    "apk_url":  "https://focusdefend.vercel.app/FocusDefend.apk",
-    "fileSize":  95084376,
-    "sha256":  "080573998c14c15d5f9c73b88a5c5539de2a28eaf06ed68d029aa4b8be16a955",
-    "releaseDate":  "2026-11-29T18:00:00.000Z",
-    "version_name":  "3.9.4",
-    "apk_sha256":  "080573998c14c15d5f9c73b88a5c5539de2a28eaf06ed68d029aa4b8be16a955",
-    "file_size":  95084376,
-    "size":  95084376
+{
+  "version": "3.9.4",
+  "versionCode": 84,
+  "version_code": 84,
+  "buildNumber": 84,
+  "releaseNotes": "FocusDefend v3.9.4: Clean verified build addressing all CodeRabbit review findings across Kotlin engine, SQL migrations, outbox reconciliation, and screen lifecycle guards.",
+  "release_notes": "FocusDefend v3.9.4: Clean verified build addressing all CodeRabbit review findings across Kotlin engine, SQL migrations, outbox reconciliation, and screen lifecycle guards.",
+  "downloadUrl": "https://focusdefend.vercel.app/FocusDefend.apk",
+  "apk_url": "https://focusdefend.vercel.app/FocusDefend.apk",
+  "fileSize": 95096529,
+  "sha256": "639f7ca381f0b46f8270bfa79ec81020dc6501a7e76bf33e8d37e9a82f3c6893",
+  "releaseDate": "2026-11-29T18:00:00.000Z",
+  "version_name": "3.9.4",
+  "apk_sha256": "639f7ca381f0b46f8270bfa79ec81020dc6501a7e76bf33e8d37e9a82f3c6893",
+  "file_size": 95096529,
+  "size": 95096529
 }

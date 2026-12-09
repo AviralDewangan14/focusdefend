@@ -254,7 +254,7 @@ export default function OTAUpdateModal() {
                     <div className="text-xs text-slate-400 font-mono mb-1 flex items-center gap-1.5">
                       <ShieldCheck size={12} strokeWidth={1.75} className="text-blue-400" /> Current
                     </div>
-                    <div className="font-semibold text-sm text-slate-300 tabular-nums">v{remoteUpdate.version_name}</div>
+                    <div className="font-semibold text-sm text-slate-300">Unknown</div>
                   </div>
                   <div className="skeuo-well p-3.5 rounded-xl border-emerald-500/30">
                     <div className="text-xs text-emerald-400 font-mono mb-1 flex items-center gap-1.5">

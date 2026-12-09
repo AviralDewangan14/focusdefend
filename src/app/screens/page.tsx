@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { type MobileScreen } from "@/components/dom/CSSPhoneModel";
 import { 
-  Sparkles, 
   Smartphone, 
   ShieldCheck, 
   Flame, 
@@ -22,7 +21,8 @@ import {
   Settings, 
   LogOut, 
   Sun, 
-  Moon
+  Moon,
+  Zap
 } from "lucide-react";
 
 export default function MobileScreensShowcase() {
@@ -32,107 +32,38 @@ export default function MobileScreensShowcase() {
     <div className="min-h-screen bg-[#04060e] text-white p-6 md:p-12 font-sans selection:bg-indigo-500 selection:text-white">
       {/* Header */}
       <div className="max-w-7xl mx-auto text-center mb-12">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full skeuo-pill text-xs font-mono uppercase tracking-widest text-indigo-300 mb-4 border border-indigo-500/30">
-          <Smartphone size={14} className="text-indigo-400" />
-          FocusDefend Android Mobile App
-        </div>
-        <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-3">
-          Native Mobile Application Screens
+        <h1 className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] mb-3 text-white text-balance">
+          Native mobile application screens
         </h1>
-        <p className="text-sm md:text-base text-gray-400 max-w-2xl mx-auto">
-          High-fidelity tactile skeuomorphic interfaces for the student experience: from home dashboard and native distraction interception to adaptive quizzes and progress analytics.
+        <p className="text-sm md:text-base text-slate-400 max-w-2xl mx-auto">
+          Tactile interfaces for the student and parent experience: home dashboard, distraction interception, adaptive quizzes, and progress analytics.
         </p>
 
-        {/* View Switcher Pills */}
+        {/* View Switcher */}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto">
-          <button
-            onClick={() => setActiveTab("all")}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all ${
-              activeTab === "all" ? "skeuo-btn-primary text-white" : "skeuo-btn-secondary text-gray-300 hover:text-white"
-            }`}
-          >
-            All 10 Screens Master Lineup
-          </button>
-          <button
-            onClick={() => setActiveTab("dashboard")}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all ${
-              activeTab === "dashboard" ? "skeuo-btn-primary text-white" : "skeuo-btn-secondary text-gray-300 hover:text-white"
-            }`}
-          >
-            1. Student Dashboard
-          </button>
-          <button
-            onClick={() => setActiveTab("intercept")}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all ${
-              activeTab === "intercept" ? "skeuo-btn-primary text-white" : "skeuo-btn-secondary text-gray-300 hover:text-white"
-            }`}
-          >
-            2. App Intercepted
-          </button>
-          <button
-            onClick={() => setActiveTab("quiz")}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all ${
-              activeTab === "quiz" ? "skeuo-btn-primary text-white" : "skeuo-btn-secondary text-gray-300 hover:text-white"
-            }`}
-          >
-            3. Quiz Challenge
-          </button>
-          <button
-            onClick={() => setActiveTab("progress")}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all ${
-              activeTab === "progress" ? "skeuo-btn-primary text-white" : "skeuo-btn-secondary text-gray-300 hover:text-white"
-            }`}
-          >
-            4. Study Progress
-          </button>
-          <button
-            onClick={() => setActiveTab("study")}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all ${
-              activeTab === "study" ? "skeuo-btn-primary text-white" : "skeuo-btn-secondary text-gray-300 hover:text-white"
-            }`}
-          >
-            5. Study Mode
-          </button>
-          <button
-            onClick={() => setActiveTab("wallet")}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all ${
-              activeTab === "wallet" ? "skeuo-btn-primary text-white" : "skeuo-btn-secondary text-gray-300 hover:text-white"
-            }`}
-          >
-            6. Rewards Wallet
-          </button>
-          <button
-            onClick={() => setActiveTab("protection")}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all ${
-              activeTab === "protection" ? "skeuo-btn-primary text-white" : "skeuo-btn-secondary text-gray-300 hover:text-white"
-            }`}
-          >
-            7. Protection Setup
-          </button>
-          <button
-            onClick={() => setActiveTab("parent")}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all ${
-              activeTab === "parent" ? "skeuo-btn-primary text-white" : "skeuo-btn-secondary text-gray-300 hover:text-white"
-            }`}
-          >
-            8. Parent Dashboard
-          </button>
-          <button
-            onClick={() => setActiveTab("youtube")}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all ${
-              activeTab === "youtube" ? "skeuo-btn-primary text-white" : "skeuo-btn-secondary text-gray-300 hover:text-white"
-            }`}
-          >
-            9. Smart App Guardian
-          </button>
-          <button
-            onClick={() => setActiveTab("settings")}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all ${
-              activeTab === "settings" ? "skeuo-btn-primary text-white" : "skeuo-btn-secondary text-gray-300 hover:text-white"
-            }`}
-          >
-            10. Profile &amp; Settings
-          </button>
+          {[
+            { id: "all", label: "All 10 screens" },
+            { id: "dashboard", label: "Student Dashboard" },
+            { id: "intercept", label: "App Intercepted" },
+            { id: "quiz", label: "Quiz Challenge" },
+            { id: "progress", label: "Study Progress" },
+            { id: "study", label: "Study Mode" },
+            { id: "wallet", label: "Rewards Wallet" },
+            { id: "protection", label: "Protection Setup" },
+            { id: "parent", label: "Parent Dashboard" },
+            { id: "youtube", label: "Smart App Guardian" },
+            { id: "settings", label: "Profile & Settings" },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id as MobileScreen | "all")}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
+                activeTab === tab.id ? "skeuo-btn-primary text-white" : "skeuo-btn-secondary text-slate-300 hover:text-white"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -142,10 +73,7 @@ export default function MobileScreensShowcase() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 justify-items-center">
             {/* Screen 1 */}
             <div id="screen-dashboard-container" className="flex flex-col items-center space-y-3">
-              <div className="text-center mb-1">
-                <span className="text-[11px] font-mono text-indigo-400 font-bold uppercase tracking-wider">Screen 1</span>
-                <h3 className="text-base font-bold text-white">Student Dashboard</h3>
-              </div>
+              <h3 className="text-sm font-medium text-slate-200">Student Dashboard</h3>
               <div className="w-[310px] h-[640px]">
                 <SinglePhoneScreen screenType="dashboard" />
               </div>
@@ -153,10 +81,7 @@ export default function MobileScreensShowcase() {
 
             {/* Screen 2 */}
             <div id="screen-intercept-container" className="flex flex-col items-center space-y-3">
-              <div className="text-center mb-1">
-                <span className="text-[11px] font-mono text-rose-400 font-bold uppercase tracking-wider">Screen 2</span>
-                <h3 className="text-base font-bold text-white">Restricted App Intercepted</h3>
-              </div>
+              <h3 className="text-sm font-medium text-slate-200">Restricted App Intercepted</h3>
               <div className="w-[310px] h-[640px]">
                 <SinglePhoneScreen screenType="intercept" />
               </div>
@@ -164,10 +89,7 @@ export default function MobileScreensShowcase() {
 
             {/* Screen 3 */}
             <div id="screen-quiz-container" className="flex flex-col items-center space-y-3">
-              <div className="text-center mb-1">
-                <span className="text-[11px] font-mono text-emerald-400 font-bold uppercase tracking-wider">Screen 3</span>
-                <h3 className="text-base font-bold text-white">Quiz Challenge (PYQ)</h3>
-              </div>
+              <h3 className="text-sm font-medium text-slate-200">Quiz Challenge (PYQ)</h3>
               <div className="w-[310px] h-[640px]">
                 <SinglePhoneScreen screenType="quiz" />
               </div>
@@ -175,10 +97,7 @@ export default function MobileScreensShowcase() {
 
             {/* Screen 4 */}
             <div id="screen-progress-container" className="flex flex-col items-center space-y-3">
-              <div className="text-center mb-1">
-                <span className="text-[11px] font-mono text-purple-400 font-bold uppercase tracking-wider">Screen 4</span>
-                <h3 className="text-base font-bold text-white">Progress & Mastery</h3>
-              </div>
+              <h3 className="text-sm font-medium text-slate-200">Progress &amp; Mastery</h3>
               <div className="w-[310px] h-[640px]">
                 <SinglePhoneScreen screenType="progress" />
               </div>
@@ -186,10 +105,7 @@ export default function MobileScreensShowcase() {
 
             {/* Screen 5 */}
             <div id="screen-study-container" className="flex flex-col items-center space-y-3">
-              <div className="text-center mb-1">
-                <span className="text-[11px] font-mono text-teal-400 font-bold uppercase tracking-wider">Screen 5</span>
-                <h3 className="text-base font-bold text-white">Universal Study Mode</h3>
-              </div>
+              <h3 className="text-sm font-medium text-slate-200">Universal Study Mode</h3>
               <div className="w-[310px] h-[640px]">
                 <SinglePhoneScreen screenType="study" />
               </div>
@@ -197,10 +113,7 @@ export default function MobileScreensShowcase() {
 
             {/* Screen 6 */}
             <div id="screen-wallet-container" className="flex flex-col items-center space-y-3">
-              <div className="text-center mb-1">
-                <span className="text-[11px] font-mono text-amber-400 font-bold uppercase tracking-wider">Screen 6</span>
-                <h3 className="text-base font-bold text-white">Rewards Wallet</h3>
-              </div>
+              <h3 className="text-sm font-medium text-slate-200">Rewards Wallet</h3>
               <div className="w-[310px] h-[640px]">
                 <SinglePhoneScreen screenType="wallet" />
               </div>
@@ -208,10 +121,7 @@ export default function MobileScreensShowcase() {
 
             {/* Screen 7 */}
             <div id="screen-protection-container" className="flex flex-col items-center space-y-3">
-              <div className="text-center mb-1">
-                <span className="text-[11px] font-mono text-blue-400 font-bold uppercase tracking-wider">Screen 7</span>
-                <h3 className="text-base font-bold text-white">Protection & Security</h3>
-              </div>
+              <h3 className="text-sm font-medium text-slate-200">Protection &amp; Security</h3>
               <div className="w-[310px] h-[640px]">
                 <SinglePhoneScreen screenType="protection" />
               </div>
@@ -219,10 +129,7 @@ export default function MobileScreensShowcase() {
 
             {/* Screen 8 */}
             <div id="screen-parent-container" className="flex flex-col items-center space-y-3">
-              <div className="text-center mb-1">
-                <span className="text-[11px] font-mono text-cyan-400 font-bold uppercase tracking-wider">Screen 8</span>
-                <h3 className="text-base font-bold text-white">Parent Dashboard</h3>
-              </div>
+              <h3 className="text-sm font-medium text-slate-200">Parent Dashboard</h3>
               <div className="w-[310px] h-[640px]">
                 <SinglePhoneScreen screenType="parent" />
               </div>
@@ -230,10 +137,7 @@ export default function MobileScreensShowcase() {
 
             {/* Screen 9 */}
             <div id="screen-youtube-container" className="flex flex-col items-center space-y-3">
-              <div className="text-center mb-1">
-                <span className="text-[11px] font-mono text-indigo-400 font-bold uppercase tracking-wider">Screen 9</span>
-                <h3 className="text-base font-bold text-white">Smart App Guardian</h3>
-              </div>
+              <h3 className="text-sm font-medium text-slate-200">Smart App Guardian</h3>
               <div className="w-[310px] h-[640px]">
                 <SinglePhoneScreen screenType="youtube" />
               </div>
@@ -241,10 +145,7 @@ export default function MobileScreensShowcase() {
 
             {/* Screen 10 */}
             <div id="screen-settings-container" className="flex flex-col items-center space-y-3">
-              <div className="text-center mb-1">
-                <span className="text-[11px] font-mono text-amber-400 font-bold uppercase tracking-wider">Screen 10</span>
-                <h3 className="text-base font-bold text-white">Profile &amp; Settings</h3>
-              </div>
+              <h3 className="text-sm font-medium text-slate-200">Profile &amp; Settings</h3>
               <div className="w-[310px] h-[640px]">
                 <SinglePhoneScreen screenType="settings" />
               </div>
@@ -412,7 +313,7 @@ function SinglePhoneScreen({ screenType }: { screenType: MobileScreen }) {
 
               <div className="skeuo-card p-3 rounded-2xl border border-indigo-500/40 bg-indigo-950/20 text-left">
                 <div className="flex items-center gap-1.5 mb-1 text-indigo-300 font-bold text-[11px]">
-                  <Sparkles size={12} className="text-indigo-400" />
+                  <Zap size={12} className="text-indigo-400" />
                   Turn Friction into Learning
                 </div>
                 <p className="text-[10px] text-gray-300 leading-relaxed mb-2">
@@ -426,7 +327,7 @@ function SinglePhoneScreen({ screenType }: { screenType: MobileScreen }) {
 
               <div className="space-y-2 pt-1">
                 <div className="w-full py-3 rounded-full skeuo-btn-primary font-bold text-xs text-white flex items-center justify-center gap-1.5 shadow-lg cursor-pointer">
-                  <Sparkles size={13} />
+                  <Zap size={13} />
                   <span>Solve Challenge to Unlock (+15m)</span>
                 </div>
                 <div className="w-full py-2.5 rounded-full skeuo-btn-secondary font-semibold text-[11px] text-gray-300 hover:text-white flex items-center justify-center cursor-pointer">
@@ -492,7 +393,7 @@ function SinglePhoneScreen({ screenType }: { screenType: MobileScreen }) {
               )}
 
               <div className="flex items-center justify-center gap-1 text-[9px] font-mono text-gray-400 pt-1">
-                <Sparkles size={10} className="text-indigo-400" /> Evaluated in Real-Time by FocusDefend AI
+                <CheckCircle2 size={10} className="text-indigo-400" /> Evaluated in Real-Time by FocusDefend AI
               </div>
             </div>
           )}
@@ -981,7 +882,7 @@ function SinglePhoneScreen({ screenType }: { screenType: MobileScreen }) {
               <div className="skeuo-card rounded-2xl p-2.5 border border-[#222e47]">
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="text-[10.5px] font-bold text-white flex items-center gap-1">
-                    <Sparkles size={11} className="text-amber-400" />
+                    <Sun size={11} className="text-amber-400" />
                     Display Theme
                   </span>
                   <span className="text-[8px] font-mono text-gray-400">Dark OLED</span>

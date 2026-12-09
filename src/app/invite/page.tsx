@@ -28,7 +28,7 @@ export async function generateMetadata(
   const senderLabel = isParentSender ? 'Parent Guardian' : 'Student';
   const recipientLabel = isParentSender ? 'Student' : 'Parent Guardian';
 
-  const title = `🛡️ Connect ${senderName} & ${recipientName} on FocusDefend (${code})`;
+  const title = `Connect ${senderName} & ${recipientName} on FocusDefend (${code})`;
   const description = `${senderName} (${senderLabel}) has invited ${recipientName} (${recipientLabel}) to pair devices on FocusDefend. Link accounts to sync study progress, supervise screen time, and unlock study rewards.`;
 
   return {
@@ -73,16 +73,12 @@ export default async function InvitePage({ searchParams }: PageProps) {
   const role = (Array.isArray(rawRole) ? rawRole[0] : rawRole) || undefined;
 
   return (
-    <main className="min-h-screen bg-black text-white flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Background radial glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-cyan-600/10 rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute -top-32 -right-32 w-96 h-96 bg-blue-600/10 rounded-full blur-[100px] pointer-events-none" />
-
+    <main className="min-h-screen bg-[#060913] text-white flex items-center justify-center p-4 relative overflow-hidden">
       <Suspense
         fallback={
-          <div className="p-8 rounded-3xl bg-neutral-900/80 border border-cyan-500/20 text-cyan-400 font-bold flex items-center gap-3">
-            <span className="w-4 h-4 rounded-full border-2 border-cyan-400 border-t-transparent animate-spin" />
-            <span>Loading FocusDefend Family Link…</span>
+          <div className="p-8 rounded-2xl bg-[#0d1220] border border-white/10 text-slate-300 font-medium flex items-center gap-3">
+            <span className="w-4 h-4 rounded-full border-2 border-indigo-400 border-t-transparent animate-spin" />
+            <span>Loading FocusDefend family link…</span>
           </div>
         }
       >

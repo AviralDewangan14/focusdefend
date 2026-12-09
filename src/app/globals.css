@@ -110,7 +110,7 @@
     @apply bg-background text-foreground transition-colors duration-300;
   }
   ::selection {
-    background-color: rgba(79, 70, 229, 0.3);
+    background-color: #4338CA;
     color: #ffffff;
   }
   :focus-visible {

@@ -49,12 +49,12 @@ export default function OTAUpdateModal() {
   const [copiedLan, setCopiedLan] = useState(false);
   
   const [remoteUpdate, setRemoteUpdate] = useState<UpdateData>({
-    version_code: 84,
-    version_name: "3.9.4",
+    version_code: 85,
+    version_name: "3.9.5",
     download_url: "/FocusDefend.apk",
-    sha256: "fde44ddc560ec250c517e4498388af8321548986d4a3d6df7416b8fc4fb78adb",
-    size_bytes: 95112614,
-    release_notes: "• FocusDefend v3.9.4: Clean verified production build across Android foreground service, SQL migrations, telemetry sync, outbox reconciliation, and screen lifecycle guards."
+    sha256: "776d2805295cd21f8f0543268ba774f89c39854aa351b412c42d8c1d70138729",
+    size_bytes: 95112728,
+    release_notes: "• FocusDefend v3.9.5 (Build 85): Production release APK with academic-setup type narrowing, web toast accessibility fix, and full CodeRabbit hardening."
   });
 
   // Fetch live update info

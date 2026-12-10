@@ -125,7 +125,7 @@ export default function Pricing() {
                   onClick={() => setOtaModalOpen(true)}
                   className="text-xs text-indigo-400 hover:text-indigo-300 underline font-mono cursor-pointer"
                 >
-                  Check OTA build updates (v3.9.4)
+                  Check OTA build updates (v3.9.5)
                 </button>
               </div>
             )}

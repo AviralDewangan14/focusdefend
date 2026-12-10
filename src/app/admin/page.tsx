@@ -570,7 +570,7 @@ export default function AdminPortalPage() {
               <div className="p-3.5 rounded-xl bg-[#0a0f1d] border border-white/8">
                 <div className="text-slate-400 mb-1">Over-The-Air Update Engine</div>
                 <div className="font-medium text-slate-200 flex items-center gap-1.5 tabular-nums">
-                  <CheckCircle2 size={14} strokeWidth={1.75} className="text-emerald-400" /> v3.9.4 (Build 84) active
+                  <CheckCircle2 size={14} strokeWidth={1.75} className="text-emerald-400" /> v3.9.5 (Build 85) active
                 </div>
               </div>
               <div className="p-3.5 rounded-xl bg-[#0a0f1d] border border-white/8">

@@ -189,33 +189,28 @@ export default function AdminPortalPage() {
           </Link>
         </div>
 
-        <div className="w-full max-w-md skeuo-card p-8 rounded-3xl border border-[#273550] shadow-2xl">
+        <div className="w-full max-w-md skeuo-card p-8 rounded-2xl border border-white/10 shadow-2xl">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center">
-              <Shield size={24} className="text-rose-400" />
+            <div className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
+              <Shield size={22} strokeWidth={1.75} className="text-indigo-400" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-xl font-bold tracking-tight text-white">FocusDefend Admin</h1>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold">
-                  AUTH
-                </span>
-              </div>
-              <p className="text-xs text-gray-400">Server-Authenticated Operations Portal</p>
+              <h1 className="text-xl font-semibold tracking-tight text-white">FocusDefend Admin</h1>
+              <p className="text-xs text-slate-400">Server-authenticated operations portal</p>
             </div>
           </div>
 
           {loginError && (
-            <div className="mb-5 p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-300 flex items-center gap-2">
-              <AlertTriangle size={15} className="shrink-0" />
+            <div className="mb-5 p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-xs text-rose-300 flex items-center gap-2">
+              <AlertTriangle size={15} strokeWidth={1.75} className="shrink-0" />
               <span>{loginError}</span>
             </div>
           )}
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">
-                Administrator Email
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                Administrator email
               </label>
               <div className="relative">
                 <input
@@ -225,13 +220,13 @@ export default function AdminPortalPage() {
                   placeholder="admin@focusdefend.app"
                   required
                   disabled={isAuthenticating}
-                  className="w-full px-4 py-3 rounded-xl bg-[#0a0f1d] border border-[#232f48] text-white text-sm focus:outline-none focus:border-rose-500 transition-colors disabled:opacity-50"
+                  className="w-full px-4 py-3 rounded-xl bg-[#0a0f1d] border border-white/10 text-white text-sm focus:outline-none focus:border-indigo-500 transition-colors disabled:opacity-50"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">
                 Password
               </label>
               <div className="relative">
@@ -242,7 +237,7 @@ export default function AdminPortalPage() {
                   placeholder="••••••••••••"
                   required
                   disabled={isAuthenticating}
-                  className="w-full px-4 py-3 rounded-xl bg-[#0a0f1d] border border-[#232f48] text-white text-sm focus:outline-none focus:border-rose-500 transition-colors disabled:opacity-50"
+                  className="w-full px-4 py-3 rounded-xl bg-[#0a0f1d] border border-white/10 text-white text-sm focus:outline-none focus:border-indigo-500 transition-colors disabled:opacity-50"
                 />
               </div>
             </div>
@@ -250,23 +245,23 @@ export default function AdminPortalPage() {
             <button
               type="submit"
               disabled={isAuthenticating}
-              className="w-full skeuo-btn-primary py-3 rounded-xl font-bold text-sm text-white shadow-xl flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-50"
+              className="w-full skeuo-btn-primary py-3 rounded-xl font-medium text-sm text-white flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-50"
             >
               {isAuthenticating ? (
                 <>
-                  <Loader2 size={16} className="animate-spin" /> Verifying Credentials...
+                  <Loader2 size={16} strokeWidth={1.75} className="animate-spin" /> Verifying credentials...
                 </>
               ) : (
                 <>
-                  <Lock size={15} /> Authenticate into Operations Portal
+                  <Lock size={15} strokeWidth={1.75} /> Sign in to operations portal
                 </>
               )}
             </button>
           </form>
 
-          <div className="mt-6 pt-5 border-t border-[#1d273d] text-center">
-            <span className="text-[11px] text-gray-500">
-              Access strictly restricted to verified system administrators. Role-based security enforced via PostgreSQL RLS.
+          <div className="mt-6 pt-5 border-t border-white/10 text-center">
+            <span className="text-xs text-slate-500">
+              Access restricted to verified system administrators via PostgreSQL RLS.
             </span>
           </div>
         </div>
@@ -282,13 +277,13 @@ export default function AdminPortalPage() {
       {/* Top Header Bar */}
       <header className="max-w-6xl w-full mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
         <div>
-          <div className="flex items-center gap-2.5 mb-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold">
-              Authenticated Administrator • {session.user.email}
+          <div className="flex items-center gap-2 mb-1">
+            <span className="w-2 h-2 rounded-full bg-emerald-400" />
+            <span className="text-xs font-mono text-slate-400">
+              {session.user.email}
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
             FocusDefend Operations Dashboard
           </h1>
         </div>
@@ -297,92 +292,92 @@ export default function AdminPortalPage() {
           <button
             onClick={() => session?.token && loadPortalData(session.token)}
             disabled={isLoadingData}
-            className="skeuo-btn-secondary px-3 py-2 rounded-xl text-xs font-semibold text-gray-300 hover:text-white inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="skeuo-btn-secondary px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             title="Refresh Data"
           >
-            <RefreshCw size={13} className={isLoadingData ? "animate-spin" : ""} /> Refresh
+            <RefreshCw size={13} strokeWidth={1.75} className={isLoadingData ? "animate-spin" : ""} /> Refresh
           </button>
 
-          <div className="flex bg-[#0f172a] p-1 rounded-xl border border-[#232f48]">
+          <div className="flex bg-[#0f172a] p-1 rounded-xl border border-white/10">
             <button
               onClick={() => setActiveTab("users")}
-              className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                activeTab === "users" ? "bg-rose-600 text-white shadow" : "text-gray-400 hover:text-white"
+              className={`px-4 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer tabular-nums ${
+                activeTab === "users" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-white"
               }`}
             >
-              User Directory ({users.length})
+              User directory ({users.length})
             </button>
             <button
               onClick={() => setActiveTab("analytics")}
-              className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                activeTab === "analytics" ? "bg-rose-600 text-white shadow" : "text-gray-400 hover:text-white"
+              className={`px-4 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                activeTab === "analytics" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-white"
               }`}
             >
-              Platform Analytics
+              Platform analytics
             </button>
           </div>
 
           <button
             onClick={handleLogout}
-            className="skeuo-btn-secondary px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-400 hover:text-rose-300 inline-flex items-center gap-1.5 cursor-pointer"
+            className="skeuo-btn-secondary px-3.5 py-2 rounded-xl text-xs font-medium text-rose-400 hover:text-rose-300 inline-flex items-center gap-1.5 cursor-pointer"
             title="Sign out of Admin Portal"
           >
-            <LogOut size={14} /> Exit
+            <LogOut size={14} strokeWidth={1.75} /> Exit
           </button>
         </div>
       </header>
 
       {/* Global Notification Toast */}
       {notification && (
-        <div className="max-w-6xl w-full mx-auto mb-6 p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-semibold flex items-center justify-between">
+        <div className="max-w-6xl w-full mx-auto mb-6 p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-medium flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <CheckCircle2 size={16} />
+            <CheckCircle2 size={16} strokeWidth={1.75} />
             <span>{notification}</span>
           </div>
-          <button onClick={() => setNotification(null)} className="hover:opacity-75">
-            <X size={16} />
+          <button onClick={() => setNotification(null)} className="hover:opacity-75 cursor-pointer">
+            <X size={16} strokeWidth={1.75} />
           </button>
         </div>
       )}
 
       {/* Primary KPI Ribbon */}
       <section className="max-w-6xl w-full mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-        <div className="skeuo-card p-5 rounded-2xl border border-[#222e47]">
-          <div className="flex justify-between items-center text-gray-400 text-xs mb-2">
-            <span>Total Accounts</span>
-            <Users size={16} className="text-cyan-400" />
+        <div className="skeuo-card p-5 rounded-2xl border border-white/10">
+          <div className="flex justify-between items-center text-slate-400 text-xs mb-2">
+            <span>Total accounts</span>
+            <Users size={16} strokeWidth={1.75} className="text-slate-400" />
           </div>
-          <div className="text-3xl font-extrabold text-white">{metrics.totalUsers}</div>
-          <div className="text-[11px] text-gray-400 mt-1">
-            {metrics.studentCount} students • {metrics.parentCount} parents
+          <div className="text-3xl font-semibold text-white tabular-nums">{metrics.totalUsers}</div>
+          <div className="text-xs text-slate-400 mt-1 tabular-nums">
+            {metrics.studentCount} students &middot; {metrics.parentCount} parents
           </div>
         </div>
 
-        <div className="skeuo-card p-5 rounded-2xl border border-[#222e47]">
-          <div className="flex justify-between items-center text-gray-400 text-xs mb-2">
-            <span>Study Hours Logged</span>
-            <Clock size={16} className="text-emerald-400" />
+        <div className="skeuo-card p-5 rounded-2xl border border-white/10">
+          <div className="flex justify-between items-center text-slate-400 text-xs mb-2">
+            <span>Study hours logged</span>
+            <Clock size={16} strokeWidth={1.75} className="text-slate-400" />
           </div>
-          <div className="text-3xl font-extrabold text-white">{metrics.totalHours}h</div>
-          <div className="text-[11px] text-emerald-400 mt-1 font-semibold">Active Curriculum Study</div>
+          <div className="text-3xl font-semibold text-white tabular-nums">{metrics.totalHours}h</div>
+          <div className="text-xs text-emerald-400 mt-1 font-medium">Active curriculum study</div>
         </div>
 
-        <div className="skeuo-card p-5 rounded-2xl border border-[#222e47]">
-          <div className="flex justify-between items-center text-gray-400 text-xs mb-2">
-            <span>Distractions Gated</span>
-            <Shield size={16} className="text-rose-400" />
+        <div className="skeuo-card p-5 rounded-2xl border border-white/10">
+          <div className="flex justify-between items-center text-slate-400 text-xs mb-2">
+            <span>Distractions gated</span>
+            <Shield size={16} strokeWidth={1.75} className="text-slate-400" />
           </div>
-          <div className="text-3xl font-extrabold text-white">{metrics.totalBlocks}</div>
-          <div className="text-[11px] text-gray-400 mt-1">Foreground Policy Enforcement</div>
+          <div className="text-3xl font-semibold text-white tabular-nums">{metrics.totalBlocks}</div>
+          <div className="text-xs text-slate-400 mt-1">Foreground policy enforcement</div>
         </div>
 
-        <div className="skeuo-card p-5 rounded-2xl border border-[#222e47]">
-          <div className="flex justify-between items-center text-gray-400 text-xs mb-2">
-            <span>Curriculum Accuracy</span>
-            <Activity size={16} className="text-purple-400" />
+        <div className="skeuo-card p-5 rounded-2xl border border-white/10">
+          <div className="flex justify-between items-center text-slate-400 text-xs mb-2">
+            <span>Curriculum accuracy</span>
+            <Activity size={16} strokeWidth={1.75} className="text-slate-400" />
           </div>
-          <div className="text-3xl font-extrabold text-white">{metrics.curriculumAccuracy}</div>
-          <div className="text-[11px] text-purple-300 mt-1">NCERT 2024–2026 Syllabi</div>
+          <div className="text-3xl font-semibold text-white tabular-nums">{metrics.curriculumAccuracy}</div>
+          <div className="text-xs text-slate-400 mt-1">NCERT 2024&ndash;2026 syllabi</div>
         </div>
       </section>
 
@@ -397,10 +392,10 @@ export default function AdminPortalPage() {
                 <button
                   key={r}
                   onClick={() => setRoleFilter(r)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold capitalize transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium capitalize transition-colors cursor-pointer ${
                     roleFilter === r
-                      ? "bg-rose-500/20 text-rose-300 border border-rose-500/50"
-                      : "bg-[#0c1222] text-gray-400 hover:text-white border border-[#212b42]"
+                      ? "bg-indigo-500/20 text-indigo-300 border border-indigo-500/40"
+                      : "bg-[#0c1222] text-slate-400 hover:text-white border border-white/10"
                   }`}
                 >
                   {r}
@@ -410,31 +405,31 @@ export default function AdminPortalPage() {
 
             {/* Search Input */}
             <div className="relative max-w-sm w-full">
-              <Search size={15} className="absolute left-3.5 top-3.5 text-gray-400" />
+              <Search size={15} strokeWidth={1.75} className="absolute left-3.5 top-3 text-slate-400" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search user name, email, or invite code..."
-                className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-[#0c1222] border border-[#212b42] text-xs text-white placeholder-gray-500 focus:outline-none focus:border-rose-500"
+                placeholder="Search"
+                className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-[#0c1222] border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
               />
             </div>
           </div>
 
           {/* User Table */}
-          <div className="skeuo-card rounded-2xl border border-[#222e47] overflow-hidden">
+          <div className="skeuo-card rounded-2xl border border-white/10 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#1b253b] bg-[#090e1c] text-[11px] uppercase tracking-wider text-gray-400 font-mono">
+                  <tr className="border-b border-white/10 bg-[#090e1c] text-xs text-slate-400 font-medium">
                     <th className="py-3 px-4">User</th>
                     <th className="py-3 px-4">Role</th>
-                    <th className="py-3 px-4">Invite Code</th>
-                    <th className="py-3 px-4">Joined Date</th>
+                    <th className="py-3 px-4">Invite code</th>
+                    <th className="py-3 px-4">Joined</th>
                     <th className="py-3 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#182136] text-xs">
+                <tbody className="divide-y divide-white/8 text-xs">
                   {filteredUsers.length > 0 ? (
                     filteredUsers.map((u) => {
                       const isRoot = u.role === "admin";
@@ -442,33 +437,33 @@ export default function AdminPortalPage() {
                       return (
                         <tr key={u.id} className="hover:bg-[#0c1326] transition-colors">
                           <td className="py-3.5 px-4">
-                            <div className="font-bold text-white flex items-center gap-2">
+                            <div className="font-medium text-white flex items-center gap-2">
                               {u.name}
                               {isRoot && (
-                                <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-300 font-bold border border-rose-500/40">
-                                  ADMIN
+                                <span className="text-[11px] font-mono text-slate-400">
+                                  (Admin)
                                 </span>
                               )}
                             </div>
-                            <div className="text-[11px] text-gray-400 font-mono">{u.email}</div>
+                            <div className="text-xs text-slate-400 font-mono">{u.email}</div>
                           </td>
                           <td className="py-3.5 px-4 capitalize">
                             <span
-                              className={`px-2 py-0.5 rounded-full text-[10.5px] font-semibold ${
+                              className={`px-2 py-0.5 rounded-md text-xs font-medium ${
                                 u.role === "admin"
-                                  ? "bg-rose-500/20 text-rose-300"
+                                  ? "bg-indigo-500/15 text-indigo-300"
                                   : u.role === "parent"
-                                  ? "bg-emerald-500/20 text-emerald-300"
-                                  : "bg-cyan-500/20 text-cyan-300"
+                                  ? "bg-emerald-500/15 text-emerald-300"
+                                  : "bg-slate-500/15 text-slate-300"
                               }`}
                             >
                               {u.role}
                             </span>
                           </td>
-                          <td className="py-3.5 px-4 font-mono text-cyan-300 text-[11px]">
+                          <td className="py-3.5 px-4 font-mono text-slate-300 text-xs tabular-nums">
                             {u.inviteCode || "—"}
                           </td>
-                          <td className="py-3.5 px-4 text-gray-400 text-[11px]">
+                          <td className="py-3.5 px-4 text-slate-400 text-xs tabular-nums">
                             {u.joinedAt}
                           </td>
                           <td className="py-3.5 px-4 text-right">
@@ -476,18 +471,18 @@ export default function AdminPortalPage() {
                               <button
                                 onClick={() => handleDeleteUser(u)}
                                 disabled={isDeleting}
-                                className="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-all active:scale-95 disabled:opacity-50"
+                                className="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50"
                                 title={`Delete user ${u.name}`}
                               >
                                 {isDeleting ? (
-                                  <Loader2 size={13} className="animate-spin" />
+                                  <Loader2 size={13} strokeWidth={1.75} className="animate-spin" />
                                 ) : (
-                                  <Trash2 size={13} />
+                                  <Trash2 size={13} strokeWidth={1.75} />
                                 )}
-                                {isDeleting ? "Deleting..." : "Delete User"}
+                                {isDeleting ? "Deleting..." : "Delete user"}
                               </button>
                             ) : (
-                              <span className="text-[11px] font-mono text-gray-500">Master Admin</span>
+                              <span className="text-xs font-mono text-slate-500">Master admin</span>
                             )}
                           </td>
                         </tr>
@@ -495,7 +490,7 @@ export default function AdminPortalPage() {
                     })
                   ) : (
                     <tr>
-                      <td colSpan={5} className="py-12 text-center text-gray-500 text-sm">
+                      <td colSpan={5} className="py-12 text-center text-slate-500 text-sm">
                         {isLoadingData ? "Loading user directory..." : "No users matching your search filters."}
                       </td>
                     </tr>
@@ -512,21 +507,21 @@ export default function AdminPortalPage() {
         <section className="max-w-6xl w-full mx-auto space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Subject Mastery Distribution */}
-            <div className="skeuo-card p-6 rounded-2xl border border-[#222e47]">
-              <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
-                <BarChart3 size={18} className="text-cyan-400" /> NCERT 2024–2026 Curriculum Distribution
+            <div className="skeuo-card p-6 rounded-2xl border border-white/10">
+              <h3 className="text-base font-semibold text-white mb-4 flex items-center gap-2">
+                <BarChart3 size={17} strokeWidth={1.75} className="text-slate-400" /> NCERT 2024&ndash;2026 curriculum distribution
               </h3>
               <div className="space-y-4">
                 {[
-                  { name: "Mathematics (Ganita Prakash)", pct: 40, color: "bg-cyan-500" },
-                  { name: "Science (Curiosity & Advanced)", pct: 32, color: "bg-emerald-500" },
-                  { name: "Social Science (Exploring Society)", pct: 16, color: "bg-orange-500" },
-                  { name: "Languages & Applied Studies", pct: 12, color: "bg-purple-500" },
+                  { name: "Mathematics (Ganita Prakash)", pct: 40, color: "bg-indigo-500" },
+                  { name: "Science (Curiosity & Advanced)", pct: 32, color: "bg-slate-400" },
+                  { name: "Social Science (Exploring Society)", pct: 16, color: "bg-slate-500" },
+                  { name: "Languages & Applied Studies", pct: 12, color: "bg-slate-600" },
                 ].map((s) => (
                   <div key={s.name}>
                     <div className="flex justify-between text-xs mb-1">
-                      <span className="text-gray-300 font-medium">{s.name}</span>
-                      <span className="font-mono text-white font-bold">{s.pct}%</span>
+                      <span className="text-slate-300 font-medium">{s.name}</span>
+                      <span className="font-mono text-white font-medium tabular-nums">{s.pct}%</span>
                     </div>
                     <div className="w-full h-2 rounded-full bg-[#0a0f1d] overflow-hidden">
                       <div className={`h-full ${s.color} rounded-full`} style={{ width: `${s.pct}%` }} />
@@ -537,9 +532,9 @@ export default function AdminPortalPage() {
             </div>
 
             {/* Top Distraction Apps Blocked */}
-            <div className="skeuo-card p-6 rounded-2xl border border-[#222e47]">
-              <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
-                <Shield size={18} className="text-rose-400" /> Distraction Interceptions
+            <div className="skeuo-card p-6 rounded-2xl border border-white/10">
+              <h3 className="text-base font-semibold text-white mb-4 flex items-center gap-2">
+                <Shield size={17} strokeWidth={1.75} className="text-slate-400" /> Distraction interceptions
               </h3>
               <div className="space-y-3.5">
                 {[
@@ -548,12 +543,12 @@ export default function AdminPortalPage() {
                   { app: "Mobile Gaming Titles", share: "12%", hours: "39 study hours earned" },
                   { app: "Snapchat & Messaging", share: "8%", hours: "26 study hours earned" },
                 ].map((item) => (
-                  <div key={item.app} className="flex items-center justify-between p-3 rounded-xl bg-[#090e1c] border border-[#1b253b]">
+                  <div key={item.app} className="flex items-center justify-between p-3 rounded-xl bg-[#090e1c] border border-white/8">
                     <div>
-                      <div className="font-bold text-xs text-white">{item.app}</div>
-                      <div className="text-[11px] text-gray-400">{item.hours}</div>
+                      <div className="font-medium text-xs text-white">{item.app}</div>
+                      <div className="text-xs text-slate-400 tabular-nums">{item.hours}</div>
                     </div>
-                    <span className="font-mono font-bold text-sm text-rose-400">{item.share}</span>
+                    <span className="font-mono font-semibold text-sm text-indigo-400 tabular-nums">{item.share}</span>
                   </div>
                 ))}
               </div>
@@ -561,27 +556,27 @@ export default function AdminPortalPage() {
           </div>
 
           {/* Operational Infrastructure Health */}
-          <div className="skeuo-card p-6 rounded-2xl border border-[#222e47]">
-            <h3 className="text-base font-bold text-white mb-3 flex items-center gap-2">
-              <Activity size={18} className="text-emerald-400" /> Platform Infrastructure Status
+          <div className="skeuo-card p-6 rounded-2xl border border-white/10">
+            <h3 className="text-base font-semibold text-white mb-3 flex items-center gap-2">
+              <Activity size={17} strokeWidth={1.75} className="text-slate-400" /> Platform infrastructure status
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-              <div className="p-3.5 rounded-xl bg-[#0a0f1d] border border-[#1a253c]">
-                <div className="text-gray-400 mb-1">PostgreSQL Database (Supabase)</div>
-                <div className="font-bold text-emerald-400 flex items-center gap-1.5">
-                  <CheckCircle2 size={14} /> 100% Operational • RLS Enforced
+              <div className="p-3.5 rounded-xl bg-[#0a0f1d] border border-white/8">
+                <div className="text-slate-400 mb-1">PostgreSQL Database (Supabase)</div>
+                <div className="font-medium text-emerald-400 flex items-center gap-1.5">
+                  <CheckCircle2 size={14} strokeWidth={1.75} /> Operational &middot; RLS enforced
                 </div>
               </div>
-              <div className="p-3.5 rounded-xl bg-[#0a0f1d] border border-[#1a253c]">
-                <div className="text-gray-400 mb-1">Over-The-Air Update Engine</div>
-                <div className="font-bold text-cyan-400 flex items-center gap-1.5">
-                  <CheckCircle2 size={14} /> v3.8.7 (Build 80) Active
+              <div className="p-3.5 rounded-xl bg-[#0a0f1d] border border-white/8">
+                <div className="text-slate-400 mb-1">Over-The-Air Update Engine</div>
+                <div className="font-medium text-slate-200 flex items-center gap-1.5 tabular-nums">
+                  <CheckCircle2 size={14} strokeWidth={1.75} className="text-emerald-400" /> v3.9.5 (Build 85) active
                 </div>
               </div>
-              <div className="p-3.5 rounded-xl bg-[#0a0f1d] border border-[#1a253c]">
-                <div className="text-gray-400 mb-1">Push Notification Gateway</div>
-                <div className="font-bold text-purple-400 flex items-center gap-1.5">
-                  <CheckCircle2 size={14} /> High-Priority Engine Ready
+              <div className="p-3.5 rounded-xl bg-[#0a0f1d] border border-white/8">
+                <div className="text-slate-400 mb-1">Push Notification Gateway</div>
+                <div className="font-medium text-slate-200 flex items-center gap-1.5">
+                  <CheckCircle2 size={14} strokeWidth={1.75} className="text-emerald-400" /> High-priority engine ready
                 </div>
               </div>
             </div>

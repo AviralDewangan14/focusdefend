@@ -1,129 +1,231 @@
 "use client";
 
-import { Download, RefreshCw } from "lucide-react";
+import { useState } from "react";
+import { Download, RefreshCw, ShieldCheck, Clock, Cpu, PhoneCall } from "lucide-react";
 import { useStore } from "@/store/useStore";
+
+const STAGES = [
+  {
+    title: "Intercept on device",
+    summary:
+      "When a restricted app opens, FocusDefend intercepts the launch natively on Android with under 2% daily battery impact.",
+  },
+  {
+    title: "Complete a study sprint",
+    summary:
+      "Instead of a dead-end block screen, students answer short objective or essay challenges matched to their grade.",
+  },
+  {
+    title: "Unlock a timed pass",
+    summary:
+      "Verified responses award Focus Credits toward a timed app pass, shifting screen time from entitlement to earned break.",
+  },
+];
+
+const GUARANTEES = [
+  {
+    icon: Cpu,
+    title: "Native Android foreground service",
+    detail: "Runs locally on Android 10–15 without draining battery or relaying private screen pixels.",
+  },
+  {
+    icon: PhoneCall,
+    title: "Emergency access stays open",
+    detail: "Core phone calls, SMS, and emergency dialers are never restricted by app-gating rules.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "SHA-256 verified OTA releases",
+    detail: "Every over-the-air update checks package integrity before installation while keeping student progress.",
+  },
+  {
+    icon: Clock,
+    title: "Parent-defined curfews & targets",
+    detail: "Configure restricted apps, bedtime schedules, and daily study goals directly from the Parent Portal.",
+  },
+];
+
+const INITIAL_RULES = [
+  { name: "YouTube", cost: "15 credits / 15m", restricted: true },
+  { name: "Instagram", cost: "20 credits / 15m", restricted: true },
+  { name: "Phone & Emergency", cost: "Always allowed", restricted: false },
+];
 
 export default function SceneOverlays() {
   const { setOtaModalOpen } = useStore();
+  const [rules, setRules] = useState(INITIAL_RULES);
+
+  const toggleRule = (index: number) => {
+    if (index === 2) return; // Emergency services are never restricted
+    setRules((prev) =>
+      prev.map((item, i) => (i === index ? { ...item, restricted: !item.restricted } : item))
+    );
+  };
 
   return (
-    <div className="w-full pointer-events-none">
-      
-      {/* Scene 01 - The Problem */}
-      <section id="scene01" className="min-h-[150vh] w-full flex items-center justify-start px-6 sm:px-12 md:px-24">
-        <div className="max-w-xl z-10 pointer-events-auto p-6 md:p-8 rounded-3xl skeuo-card border border-white/10">
-          <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] mb-4 text-white leading-tight text-balance">
-            Digital distractions never pause
-          </h2>
-          <p className="text-base md:text-lg text-slate-300 leading-relaxed">
-            Students face constant notifications and algorithmic feeds that interrupt deep study and fracture attention.
-          </p>
+    <div className="w-full">
+      {/* Three-Stage Mechanism Strip */}
+      <section
+        id="how-it-works"
+        className="w-full border-t border-[var(--hairline)] bg-[var(--surface-recessed)]/40"
+      >
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-24">
+          <div className="max-w-2xl mb-12">
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] mb-3 text-balance">
+              How the study gate works
+            </h2>
+            <p className="text-base text-[var(--ink-secondary)] leading-relaxed">
+              Three deterministic steps replace daily screen-time arguments with clear rules and
+              verifiable effort.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 border-t border-[var(--hairline)]">
+            {STAGES.map((stage, idx) => (
+              <div
+                key={stage.title}
+                className={`py-8 md:pr-8 ${
+                  idx > 0 ? "md:pl-8 md:border-l border-t md:border-t-0 border-[var(--hairline)]" : ""
+                }`}
+              >
+                <h3 className="font-display text-xl font-semibold text-[var(--ink-primary)] mb-2.5">
+                  {stage.title}
+                </h3>
+                <p className="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
+                  {stage.summary}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Scene 02 - FocusDefend Launches */}
-      <section id="scene02" className="min-h-[150vh] w-full flex items-center justify-end px-6 sm:px-12 md:px-24">
-        <div className="max-w-xl z-10 pointer-events-auto text-right p-6 md:p-8 rounded-3xl skeuo-card border border-white/10">
-          <h2 className="text-3xl sm:text-4xl mb-4 font-semibold tracking-[-0.025em] text-white leading-tight text-balance">
-            A structured path forward
-          </h2>
-          <p className="text-base md:text-lg text-slate-300 leading-relaxed">
-            FocusDefend replaces daily screen-time arguments with clear rules, positive reinforcement, and structured learning.
-          </p>
+      {/* Architecture Guarantees + Parent Console Preview */}
+      <section className="w-full border-t border-[var(--hairline)]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-24 grid lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-7 space-y-8">
+            <div>
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] mb-3 text-balance">
+                Engineered for real family routines
+              </h2>
+              <p className="text-base text-[var(--ink-secondary)] max-w-xl leading-relaxed">
+                Parents set boundaries once; students see exactly how much focus unlocks their next
+                break.
+              </p>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-x-8 gap-y-7 pt-2">
+              {GUARANTEES.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div key={item.title} className="space-y-2">
+                    <div className="flex items-center gap-2.5 text-[var(--ink-primary)] font-medium text-base">
+                      <Icon
+                        size={17}
+                        strokeWidth={1.75}
+                        className="text-[var(--accent-cobalt)] shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{item.title}</span>
+                    </div>
+                    <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+                      {item.detail}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Interactive Parent Boundary Preview */}
+          <div className="lg:col-span-5">
+            <div className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-elevated)] overflow-hidden">
+              <div className="px-5 py-3.5 border-b border-[var(--hairline)] bg-[var(--surface-recessed)] flex items-center justify-between">
+                <span className="text-xs font-medium text-[var(--ink-primary)]">
+                  Parent Dashboard · App rules
+                </span>
+                <span className="text-xs font-mono text-[var(--ink-muted)] tabular-nums">
+                  Curfew 22:00
+                </span>
+              </div>
+
+              <div className="divide-y divide-[var(--hairline)]">
+                {rules.map((rule, idx) => {
+                  const locked = idx === 2;
+                  return (
+                    <div
+                      key={rule.name}
+                      className="px-5 py-4 flex items-center justify-between gap-4"
+                    >
+                      <div>
+                        <p className="text-sm font-medium text-[var(--ink-primary)]">{rule.name}</p>
+                        <p className="text-xs font-mono text-[var(--ink-muted)] tabular-nums">
+                          {rule.cost}
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        disabled={locked}
+                        onClick={() => toggleRule(idx)}
+                        aria-pressed={rule.restricted}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                          locked
+                            ? "border-[var(--hairline)] text-[var(--ink-muted)] cursor-not-allowed"
+                            : rule.restricted
+                            ? "border-[var(--accent-cobalt)]/40 bg-[var(--accent-cobalt)]/10 text-[var(--accent-cobalt)] cursor-pointer"
+                            : "border-[var(--hairline)] bg-[var(--surface-canvas)] text-[var(--ink-secondary)] cursor-pointer"
+                        }`}
+                      >
+                        {locked ? "Exempt" : rule.restricted ? "Gated" : "Open"}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Scene 03 - Parent Dashboard */}
-      <section id="scene03" className="min-h-[150vh] w-full flex items-center justify-start px-6 sm:px-12 md:px-24">
-        <div className="max-w-xl z-10 pointer-events-auto p-6 md:p-8 rounded-3xl skeuo-card border border-white/10">
-          <h2 className="text-3xl sm:text-4xl mb-4 font-semibold tracking-[-0.025em] text-white leading-tight text-balance">
-            Set healthy boundaries
-          </h2>
-          <p className="text-base md:text-lg text-slate-300 leading-relaxed">
-            Configure restrictions for distracting apps, set bedtime curfews, and define daily study targets from the Parent Dashboard.
-          </p>
-        </div>
-      </section>
+      {/* Closing Action Band */}
+      <section className="w-full border-t border-[var(--hairline)] bg-[var(--surface-elevated)]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 md:py-20 flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div className="max-w-xl">
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] mb-3 text-balance">
+              Insights that empower families
+            </h2>
+            <p className="text-base text-[var(--ink-secondary)] leading-relaxed">
+              Review study retention, challenge accuracy, and screen limits with live telemetry
+              directly from your device.
+            </p>
+          </div>
 
-      {/* Scene 04 - Restriction Activates */}
-      <section id="scene04" className="min-h-[150vh] w-full flex items-center justify-end px-6 sm:px-12 md:px-24">
-        <div className="max-w-xl z-10 pointer-events-auto text-right p-6 md:p-8 rounded-3xl skeuo-card border border-white/10">
-          <h2 className="text-3xl sm:text-4xl mb-4 font-semibold tracking-[-0.025em] text-white leading-tight text-balance">
-            Intercept distractions on device
-          </h2>
-          <p className="text-base md:text-lg text-slate-300 leading-relaxed">
-            When a restricted app opens, FocusDefend intercepts the launch natively on Android with under 2% daily battery impact.
-          </p>
-        </div>
-      </section>
-
-      {/* Scene 05 - Challenge Overlay */}
-      <section id="scene05" className="min-h-[150vh] w-full flex items-center justify-center px-6 sm:px-12 md:px-24 text-center">
-        <div className="max-w-2xl z-10 pointer-events-auto p-6 md:p-9 rounded-3xl skeuo-card border border-white/10">
-          <h2 className="text-3xl sm:text-4xl mb-4 font-semibold tracking-[-0.025em] text-white leading-tight text-balance">
-            Turn friction into learning
-          </h2>
-          <p className="text-base md:text-lg text-slate-300 max-w-xl mx-auto leading-relaxed">
-            Instead of a dead-end block screen, students complete a short curriculum challenge to earn Focus Credits.
-          </p>
-        </div>
-      </section>
-
-      {/* Scene 06 - Reward & AI */}
-      <section id="scene06" className="min-h-[150vh] w-full flex items-center justify-start px-6 sm:px-12 md:px-24">
-        <div className="max-w-xl z-10 pointer-events-auto p-6 md:p-8 rounded-3xl skeuo-card border border-white/10">
-          <h2 className="text-3xl sm:text-4xl mb-4 font-semibold tracking-[-0.025em] text-white leading-tight text-balance">
-            Reward genuine effort
-          </h2>
-          <p className="text-base md:text-lg text-slate-300 leading-relaxed">
-            Responses are evaluated immediately. Verified answers award credits toward timed app passes, reinforcing steady study habits.
-          </p>
-        </div>
-      </section>
-
-      {/* Scene 07 - App Unlocks */}
-      <section id="scene07" className="min-h-[150vh] w-full flex items-center justify-center px-6 sm:px-12 md:px-24 text-center">
-        <div className="max-w-2xl z-10 pointer-events-auto p-6 md:p-9 rounded-3xl skeuo-card border border-white/10">
-          <h2 className="text-3xl sm:text-4xl mb-4 font-semibold tracking-[-0.025em] text-white leading-tight text-balance">
-            A balanced digital routine
-          </h2>
-          <p className="text-base md:text-lg text-slate-300 max-w-xl mx-auto leading-relaxed">
-            Target apps open for the earned duration. Screen time shifts from passive entitlement to an earned break after focused work.
-          </p>
-        </div>
-      </section>
-
-      {/* Scene 08 - Analytics & Action Console */}
-      <section id="scene08" className="min-h-[150vh] w-full flex flex-col items-center justify-center px-6 sm:px-12 md:px-24 text-center">
-        <div className="max-w-3xl z-10 pointer-events-auto p-8 sm:p-12 rounded-3xl skeuo-card border border-white/10">
-          <h2 className="text-4xl sm:text-5xl mb-6 font-semibold tracking-[-0.03em] text-white leading-[1.08] text-balance">
-            Insights that empower families
-          </h2>
-          <p className="text-base sm:text-lg text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">
-            Review study retention, challenge accuracy, and screen limits with live telemetry directly from your device.
-          </p>
-          
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
             <a
               href="/FocusDefend.apk"
               download="FocusDefend.apk"
-              className="skeuo-btn-primary px-7 py-3.5 rounded-xl font-medium text-base text-white inline-flex items-center gap-2.5 cursor-pointer"
+              className="px-6 py-3 rounded-xl font-medium text-sm sm:text-base text-white bg-[var(--accent-cobalt)] hover:bg-[var(--accent-cobalt-hover)] inline-flex items-center gap-2.5 transition-colors"
             >
-              <Download size={18} strokeWidth={1.75} />
+              <Download size={18} strokeWidth={1.75} aria-hidden="true" />
               Download FocusDefend APK
             </a>
             <button
+              type="button"
               onClick={() => setOtaModalOpen(true)}
-              className="skeuo-btn-secondary px-6 py-3.5 rounded-xl font-medium text-sm sm:text-base text-slate-200 inline-flex items-center gap-2.5 cursor-pointer"
+              className="px-5 py-3 rounded-xl font-medium text-sm sm:text-base border border-[var(--hairline)] bg-[var(--surface-canvas)] text-[var(--ink-primary)] hover:border-[var(--ink-muted)] inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
-              <RefreshCw size={16} strokeWidth={1.75} className="text-emerald-400" />
+              <RefreshCw
+                size={15}
+                strokeWidth={1.75}
+                className="text-[var(--accent-emerald)]"
+                aria-hidden="true"
+              />
               OTA update center
             </button>
           </div>
         </div>
       </section>
-
     </div>
   );
 }
-

@@ -1,103 +1,94 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 
 const faqs = [
   {
     question: "How does the AI choose the educational challenges?",
-    answer: "Our AI engine analyzes your child's age, grade level, and past performance to dynamically generate questions that are challenging yet achievable. It adapts in real-time, ensuring they are always learning at their optimal pace."
+    answer:
+      "Our AI engine analyzes your child's age, grade level, and past performance to dynamically generate questions that are challenging yet achievable. It adapts in real-time, ensuring they are always learning at their optimal pace.",
   },
   {
     question: "Can I choose which apps are blocked?",
-    answer: "Absolutely. The Parent Dashboard gives you granular control over exactly which apps are restricted, when they are restricted, and how many Focus Credits are required to unlock them."
+    answer:
+      "Absolutely. The Parent Dashboard gives you granular control over exactly which apps are restricted, when they are restricted, and how many Focus Credits are required to unlock them.",
   },
   {
     question: "Does FocusDefend drain my child's battery?",
-    answer: "No. FocusDefend is built natively for Android using highly optimized background services. Our native interception engine uses less than 2% of daily battery life."
+    answer:
+      "No. FocusDefend is built natively for Android using optimized background services. Our native interception engine uses less than 2% of daily battery life.",
   },
   {
     question: "What if there is an emergency and my child needs their phone?",
-    answer: "FocusDefend only blocks specific entertainment and social media apps that you select. Core phone functions like calling, messaging, and emergency services are never blocked."
+    answer:
+      "FocusDefend only blocks specific entertainment and social media apps that you select. Core phone functions like calling, messaging, and emergency services are never blocked.",
   },
   {
     question: "How do Over-The-Air (OTA) updates work?",
-    answer: "FocusDefend connects directly to our secure edge CDN distribution network. When an update or patch is published, the app verifies package SHA-256 integrity and applies the update with zero loss of saved student progress."
+    answer:
+      "FocusDefend connects directly to our edge distribution manifest. When an update or patch is published, the app verifies package SHA-256 integrity and applies the update with zero loss of saved student progress.",
   },
   {
     question: "Is FocusDefend free to use?",
-    answer: "Yes! All features, parental controls, study modes, and curriculum banks are currently 100% free with no subscription or payment required."
-  }
+    answer:
+      "Yes. Core parental controls, study modes, and curriculum banks are free with no subscription required.",
+  },
 ];
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-24 px-6 md:px-12 max-w-3xl mx-auto relative z-20 pb-40">
-      <div className="text-center mb-16">
-        <h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] text-white mb-4 text-balance">
+    <section id="faq" className="py-16 md:py-24 px-5 sm:px-8 max-w-4xl mx-auto">
+      <div className="mb-10">
+        <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] mb-3 text-balance">
           Frequently asked questions
         </h2>
-        <p className="text-slate-400 text-sm md:text-base">
+        <p className="text-[var(--ink-secondary)] text-sm sm:text-base">
           Everything you need to know about the product, battery life, and OTA releases.
         </p>
       </div>
 
-      <div className="space-y-4">
+      <div className="border-t border-b border-[var(--hairline)] divide-y divide-[var(--hairline)]">
         {faqs.map((faq, index) => {
           const isOpen = openIndex === index;
 
           return (
-            <motion.div 
-              key={index}
-              initial={false}
-              className={`rounded-2xl skeuo-card overflow-hidden transition-colors duration-200 ${
-                isOpen ? "border-indigo-500/35" : "border-white/10"
-              }`}
-            >
+            <div key={faq.question}>
               <button
+                type="button"
                 onClick={() => setOpenIndex(isOpen ? null : index)}
                 aria-expanded={isOpen}
                 aria-controls={`faq-answer-${index}`}
-                className="w-full text-left px-6 py-5 flex items-center justify-between cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 group"
+                className="w-full text-left py-5 flex items-center justify-between gap-6 cursor-pointer group"
               >
-                <span className="font-medium text-white text-base md:text-lg pr-6 group-hover:text-indigo-200 transition-colors">
+                <span className="font-medium text-[var(--ink-primary)] text-base sm:text-lg group-hover:text-[var(--accent-cobalt)] transition-colors">
                   {faq.question}
                 </span>
-                
-                {/* Indicator */}
-                <motion.div 
-                  animate={{ rotate: isOpen ? 180 : 0 }}
-                  transition={{ duration: 0.2, ease: "easeOut" }}
-                  className="w-8 h-8 rounded-lg skeuo-btn-secondary flex items-center justify-center shrink-0 text-indigo-400"
-                >
-                  <ChevronDown size={16} strokeWidth={1.75} />
-                </motion.div>
+
+                <ChevronDown
+                  size={18}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                  className={`text-[var(--ink-muted)] shrink-0 transition-transform duration-200 ${
+                    isOpen ? "rotate-180 text-[var(--accent-cobalt)]" : ""
+                  }`}
+                />
               </button>
-              
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: "easeInOut" }}
-                  >
-                    <div className="px-6 pb-6 pt-1">
-                      <div className="skeuo-well p-4 rounded-xl text-gray-300 text-sm leading-relaxed border border-[#182133]">
-                        {faq.answer}
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
+
+              {isOpen && (
+                <div
+                  id={`faq-answer-${index}`}
+                  className="pb-5 pr-8 text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed max-w-3xl"
+                >
+                  {faq.answer}
+                </div>
+              )}
+            </div>
           );
         })}
       </div>
     </section>
   );
 }
-

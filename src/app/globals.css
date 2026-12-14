@@ -5,8 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: 'Figtree', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* FocusDefend Design System Colors */
   --color-brand-primary: #4F46E5;
@@ -49,31 +50,53 @@
   --destructive-foreground: #FFFFFF;
   --border: #E5E7EB;
   --input: #E5E7EB;
-  --ring: #4F46E5;
-  --radius: 1rem;
+  --ring: #2563EB;
+  --radius: 0.75rem;
+
+  --surface-canvas: #F4F6FB;
+  --surface-elevated: #FFFFFF;
+  --surface-recessed: #EAEFF7;
+  --ink-primary: #0B1221;
+  --ink-secondary: #475569;
+  --ink-muted: #64748B;
+  --accent-cobalt: #2563EB;
+  --accent-cobalt-hover: #1D4ED8;
+  --accent-emerald: #059669;
+  --hairline: #D6DFEC;
 }
 
 .dark {
   /* Map standard Shadcn variables to the FocusDefend Design System (Dark Mode) */
-  --background: #050816;
-  --foreground: #FFFFFF;
-  --card: rgba(255, 255, 255, 0.06);
-  --card-foreground: #FFFFFF;
-  --popover: #0D1117;
-  --popover-foreground: #FFFFFF;
-  --primary: #4F46E5;
+  --background: #070B14;
+  --foreground: #F1F5F9;
+  --card: #0E1525;
+  --card-foreground: #F1F5F9;
+  --popover: #0E1525;
+  --popover-foreground: #F1F5F9;
+  --primary: #3B82F6;
   --primary-foreground: #FFFFFF;
-  --secondary: #0D1117;
-  --secondary-foreground: #FFFFFF;
-  --muted: #0D1117;
-  --muted-foreground: #B8C0CC;
+  --secondary: #11192C;
+  --secondary-foreground: #F1F5F9;
+  --muted: #11192C;
+  --muted-foreground: #94A3B8;
   --accent: #3B82F6;
   --accent-foreground: #FFFFFF;
   --destructive: #EF4444;
   --destructive-foreground: #FFFFFF;
-  --border: rgba(255, 255, 255, 0.08);
-  --input: rgba(255, 255, 255, 0.08);
-  --ring: #4F46E5;
+  --border: rgba(255, 255, 255, 0.09);
+  --input: rgba(255, 255, 255, 0.09);
+  --ring: #3B82F6;
+
+  --surface-canvas: #070B14;
+  --surface-elevated: #0E1525;
+  --surface-recessed: #0B101D;
+  --ink-primary: #F1F5F9;
+  --ink-secondary: #94A3B8;
+  --ink-muted: #64748B;
+  --accent-cobalt: #3B82F6;
+  --accent-cobalt-hover: #2563EB;
+  --accent-emerald: #10B981;
+  --hairline: rgba(255, 255, 255, 0.09);
 }
 
 @theme inline {
@@ -107,11 +130,29 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground transition-colors duration-300;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
   }
   ::selection {
-    background-color: #4338CA;
+    background-color: var(--accent-cobalt);
     color: #ffffff;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--surface-canvas);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--hairline);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--ink-muted);
   }
   :focus-visible {
     outline: 2px solid #6366F1;

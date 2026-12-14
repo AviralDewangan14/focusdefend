@@ -2,6 +2,7 @@
 
 import { useTheme } from "next-themes";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { Moon, Sun, Download } from "lucide-react";
 import { useStore } from "@/store/useStore";
 
@@ -14,80 +15,92 @@ export default function Navbar() {
   const { setOtaModalOpen, hasOtaNotification, otaVersion } = useStore();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 flex justify-center p-3 md:p-5 pointer-events-none">
-      <div 
-        className={`pointer-events-auto flex items-center justify-between px-4 md:px-6 py-2.5 md:py-3 w-full max-w-5xl rounded-2xl transition-colors duration-200 ${
-          scrolled 
-            ? "skeuo-card bg-[#0c101d] border border-white/10 shadow-[0_16px_36px_rgba(0,0,0,0.85)]" 
-            : "bg-[#0a0e1a] border border-white/8 shadow-[0_10px_24px_rgba(0,0,0,0.65)]"
-        }`}
-      >
-        {/* Brand / Logo */}
-        <a href="#" className="flex items-center gap-2.5 font-semibold text-base md:text-lg tracking-tight shrink-0 text-white">
-          <div className="w-8 h-8 rounded-lg overflow-hidden border border-white/10 bg-[#111726]">
-            <img src="/logo.jpg" alt="FocusDefend Logo" width={32} height={32} className="w-full h-full object-cover" />
+    <header className="sticky top-0 z-50 w-full border-b border-[var(--hairline)] bg-[var(--surface-canvas)]/95 transition-colors duration-200">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 font-display font-semibold text-lg tracking-[-0.02em] text-[var(--ink-primary)] shrink-0"
+        >
+          <div className="w-8 h-8 rounded-lg overflow-hidden border border-[var(--hairline)] bg-[var(--surface-elevated)]">
+            <img
+              src="/logo.jpg"
+              alt="FocusDefend"
+              width={32}
+              height={32}
+              className="w-full h-full object-cover"
+            />
           </div>
-          <span className="hidden sm:inline text-white">
-            FocusDefend
-          </span>
-        </a>
+          <span>FocusDefend</span>
+        </Link>
 
-        {/* Navigation Links */}
-        <div className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-          <a href="#" className="hover:text-white transition-colors">Home</a>
-          <a href="#how-it-works" className="hover:text-white transition-colors">How it works</a>
-          <a href="#pricing" className="hover:text-white transition-colors">Pricing</a>
-          <a href="#faq" className="hover:text-white transition-colors">FAQ</a>
-        </div>
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-7 text-sm font-medium text-[var(--ink-secondary)]"
+        >
+          <a href="#how-it-works" className="hover:text-[var(--ink-primary)] transition-colors">
+            System
+          </a>
+          <Link href="/screens" className="hover:text-[var(--ink-primary)] transition-colors">
+            Screens
+          </Link>
+          <a href="#pricing" className="hover:text-[var(--ink-primary)] transition-colors">
+            Pricing
+          </a>
+          <a href="#faq" className="hover:text-[var(--ink-primary)] transition-colors">
+            FAQ
+          </a>
+        </nav>
 
-        {/* Actions Cluster */}
-        <div className="flex items-center gap-2.5 sm:gap-3">
-          {/* Over-The-Air (OTA) Status */}
+        <div className="flex items-center gap-2 sm:gap-2.5">
           <button
             onClick={() => setOtaModalOpen(true)}
             aria-label="Open FocusDefend OTA System Update Center"
-            className={`skeuo-pill px-3 py-1.5 rounded-lg text-xs font-medium text-slate-200 hover:text-white flex items-center gap-2 cursor-pointer transition-colors ${
-              hasOtaNotification ? "border-emerald-500/40" : ""
+            className={`px-3 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-2 cursor-pointer transition-colors ${
+              hasOtaNotification
+                ? "border-[var(--accent-emerald)]/40 bg-[var(--accent-emerald)]/10 text-[var(--accent-emerald)]"
+                : "border-[var(--hairline)] bg-[var(--surface-elevated)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
             }`}
-            title="Open FocusDefend OTA System Update Center"
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            <span className="hidden sm:inline text-xs font-mono tabular-nums">OTA {otaVersion}</span>
-            <span className="text-[11px] font-mono text-emerald-400">
-              {hasOtaNotification ? "Update ready" : "Current"}
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-emerald)]" />
+            <span className="hidden sm:inline font-mono tabular-nums">v{otaVersion}</span>
+            <span className="text-[11px] font-medium">
+              {hasOtaNotification ? "Update ready" : "OTA"}
             </span>
           </button>
 
-          {/* Theme Toggle */}
           {mounted && (
             <button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center skeuo-btn-secondary text-slate-300 hover:text-white transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-lg border border-[var(--hairline)] bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
               aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
             >
-              {theme === "dark" ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+              {theme === "dark" ? (
+                <Sun size={16} aria-hidden="true" />
+              ) : (
+                <Moon size={16} aria-hidden="true" />
+              )}
             </button>
           )}
 
-          {/* Download APK Button */}
-          <a 
-            href="/FocusDefend.apk" 
-            download="FocusDefend.apk" 
-            className="skeuo-btn-primary px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs md:text-sm font-medium text-white inline-flex items-center gap-2 shrink-0 cursor-pointer"
+          <a
+            href="/FocusDefend.apk"
+            download="FocusDefend.apk"
+            className={`px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-white bg-[var(--accent-cobalt)] hover:bg-[var(--accent-cobalt-hover)] inline-flex items-center gap-2 shrink-0 transition-colors ${
+              scrolled ? "ring-1 ring-[var(--accent-cobalt)]/30" : ""
+            }`}
           >
             <Download size={14} className="shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">Download APK</span>
-            <span className="sm:hidden font-mono">APK</span>
+            <span className="sm:hidden">APK</span>
           </a>
         </div>
       </div>
-    </nav>
+    </header>
   );
 }
-

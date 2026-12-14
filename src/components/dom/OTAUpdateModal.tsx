@@ -52,9 +52,9 @@ export default function OTAUpdateModal() {
     version_code: 85,
     version_name: "3.9.5",
     download_url: "/FocusDefend.apk",
-    sha256: "776d2805295cd21f8f0543268ba774f89c39854aa351b412c42d8c1d70138729",
-    size_bytes: 95112728,
-    release_notes: "• FocusDefend v3.9.5 (Build 85): Production release APK with academic-setup type narrowing, web toast accessibility fix, and full CodeRabbit hardening."
+    sha256: "07c07cd0c0d90bb890cb7fee5bfa9b09e3e3aca2fc5a90c36c31e3d8ec5c9c94",
+    size_bytes: 95169385,
+    release_notes: "• FocusDefend v3.9.5 (Build 85): Production release APK with full CodeRabbit hardening, offline credit-refund integrity, OTA manifest checks, and push-token lifecycle fixes."
   });
 
   // Fetch live update info

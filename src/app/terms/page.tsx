@@ -14,27 +14,24 @@ export default function TermsPage() {
         <div className="mb-10">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300 transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-medium text-sky-400 hover:text-sky-300 transition-colors"
           >
-            ← Return to FocusDefend
+            &larr; Return to FocusDefend
           </Link>
         </div>
 
         {/* Header */}
         <div className="border-b border-white/10 pb-8 mb-10">
-          <div className="inline-block px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-bold uppercase tracking-wider mb-4">
-            Legal & Compliance
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white mb-4">
+          <h1 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-white mb-4">
             Terms of Service
           </h1>
           <p className="text-slate-400 text-sm">
-            Last Updated: November 3, 2026 • Effective Immediately
+            Last updated: November 3, 2026 &middot; Effective immediately
           </p>
         </div>
 
         {/* Content sections */}
-        <div className="space-y-10 text-slate-300 text-base leading-relaxed">
+        <div className="space-y-10 text-slate-300 text-base leading-relaxed max-w-[70ch]">
           <section>
             <h2 className="text-xl font-bold text-white mb-3">1. Acceptance of Terms</h2>
             <p>

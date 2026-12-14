@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 const faqs = [
   {
@@ -37,14 +37,10 @@ export default function FAQ() {
   return (
     <section id="faq" className="py-24 px-6 md:px-12 max-w-3xl mx-auto relative z-20 pb-40">
       <div className="text-center mb-16">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full skeuo-pill text-xs font-mono uppercase tracking-wider text-indigo-300 mb-4">
-          <HelpCircle size={14} className="text-indigo-400" />
-          Clear Answers
-        </div>
-        <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-4">
-          Frequently Asked Questions
+        <h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] text-white mb-4 text-balance">
+          Frequently asked questions
         </h2>
-        <p className="text-gray-400 text-sm md:text-base">
+        <p className="text-slate-400 text-sm md:text-base">
           Everything you need to know about the product, battery life, and OTA releases.
         </p>
       </div>
@@ -57,8 +53,8 @@ export default function FAQ() {
             <motion.div 
               key={index}
               initial={false}
-              className={`rounded-2xl skeuo-card overflow-hidden transition-all duration-300 ${
-                isOpen ? "border-indigo-500/40 shadow-[0_12px_32px_rgba(0,0,0,0.6)]" : "border-[#222e47]"
+              className={`rounded-2xl skeuo-card overflow-hidden transition-colors duration-200 ${
+                isOpen ? "border-indigo-500/35" : "border-white/10"
               }`}
             >
               <button
@@ -67,17 +63,17 @@ export default function FAQ() {
                 aria-controls={`faq-answer-${index}`}
                 className="w-full text-left px-6 py-5 flex items-center justify-between cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 group"
               >
-                <span className="font-semibold text-white text-base md:text-lg pr-6 group-hover:text-indigo-200 transition-colors">
+                <span className="font-medium text-white text-base md:text-lg pr-6 group-hover:text-indigo-200 transition-colors">
                   {faq.question}
                 </span>
                 
-                {/* Tactile Circular Dial Indicator */}
+                {/* Indicator */}
                 <motion.div 
                   animate={{ rotate: isOpen ? 180 : 0 }}
-                  transition={{ duration: 0.25, ease: "easeInOut" }}
-                  className="w-8 h-8 rounded-full skeuo-btn-secondary flex items-center justify-center shrink-0 text-indigo-400"
+                  transition={{ duration: 0.2, ease: "easeOut" }}
+                  className="w-8 h-8 rounded-lg skeuo-btn-secondary flex items-center justify-center shrink-0 text-indigo-400"
                 >
-                  <ChevronDown size={16} />
+                  <ChevronDown size={16} strokeWidth={1.75} />
                 </motion.div>
               </button>
               

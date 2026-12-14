@@ -107,8 +107,35 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground transition-colors duration-500;
+    @apply bg-background text-foreground transition-colors duration-300;
   }
+  ::selection {
+    background-color: #4338CA;
+    color: #ffffff;
+  }
+  :focus-visible {
+    outline: 2px solid #6366F1;
+    outline-offset: 2px;
+  }
+  a {
+    text-underline-offset: 4px;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #060913;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
 }
 
 /* =========================================================================
@@ -231,121 +258,85 @@
 
 /* Tactile 3D Action Button (Primary Indigo) */
 .skeuo-btn-primary {
-  background: linear-gradient(180deg, #6366F1 0%, #4338CA 100%);
-  border: 1px solid #818CF8;
+  background: linear-gradient(180deg, #5B5FE8 0%, #4338CA 100%);
+  border: 1px solid rgba(129, 140, 248, 0.45);
   box-shadow: 
-    0 4px 14px rgba(79, 70, 229, 0.45),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.3);
-  transition: all 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+    0 4px 12px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+  transition: background-color 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
   position: relative;
   overflow: hidden;
 }
 .skeuo-btn-primary:hover {
-  filter: brightness(1.08);
-  box-shadow: 
-    0 6px 20px rgba(79, 70, 229, 0.6),
-    0 2px 4px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  transform: translateY(-1px);
+  filter: brightness(1.06);
 }
 .skeuo-btn-primary:active {
-  transform: translateY(2px);
-  box-shadow: 
-    0 1px 4px rgba(79, 70, 229, 0.3),
-    inset 0 3px 6px rgba(0, 0, 0, 0.5),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+  transform: scale(0.985);
 }
 
 /* Tactile 3D Success / Emerald Action Button */
 .skeuo-btn-emerald {
   background: linear-gradient(180deg, #10B981 0%, #059669 100%);
-  border: 1px solid #34D399;
+  border: 1px solid rgba(52, 211, 153, 0.45);
   box-shadow: 
-    0 4px 14px rgba(16, 185, 129, 0.45),
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.3);
-  transition: all 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+    0 4px 12px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+  transition: background-color 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
   position: relative;
   overflow: hidden;
 }
 .skeuo-btn-emerald:hover {
-  filter: brightness(1.08);
-  box-shadow: 
-    0 6px 20px rgba(16, 185, 129, 0.6),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55);
-  transform: translateY(-1px);
+  filter: brightness(1.06);
 }
 .skeuo-btn-emerald:active {
-  transform: translateY(2px);
-  box-shadow: 
-    0 1px 4px rgba(16, 185, 129, 0.3),
-    inset 0 3px 6px rgba(0, 0, 0, 0.5);
+  transform: scale(0.985);
 }
 
 /* Tactile 3D Metallic / Secondary Button - 100% OPAQUE SKEUOMORPHISM */
 .skeuo-btn-secondary {
-  background: linear-gradient(180deg, #242d42 0%, #121826 100%);
-  border: 1px solid #3d4c6f;
+  background: linear-gradient(180deg, #21293d 0%, #121826 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 
-    0 4px 12px rgba(0, 0, 0, 0.7),
-    0 1px 2px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 #4f618d,
-    inset 0 -1px 0 #090d16;
-  transition: all 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+    0 2px 8px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  transition: background-color 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
   position: relative;
   overflow: hidden;
 }
 .skeuo-btn-secondary:hover {
-  background: linear-gradient(180deg, #2d3852 0%, #182032 100%);
-  border-color: #556999;
-  box-shadow: 
-    0 6px 16px rgba(0, 0, 0, 0.8),
-    inset 0 1px 0 #6379ad;
-  transform: translateY(-1px);
+  background: linear-gradient(180deg, #28324a 0%, #171f30 100%);
+  border-color: rgba(255, 255, 255, 0.2);
 }
 .skeuo-btn-secondary:active {
-  transform: translateY(2px);
-  box-shadow: 
-    0 1px 3px rgba(0, 0, 0, 0.6),
-    inset 0 2px 5px rgba(0, 0, 0, 0.9);
+  transform: scale(0.985);
 }
 
 /* Tactile Pill Switch / Badge - 100% OPAQUE SKEUOMORPHISM */
 .skeuo-pill {
-  background: linear-gradient(180deg, #1e2638 0%, #101524 100%);
-  border: 1px solid #2e3b54;
+  background: linear-gradient(180deg, #1b2234 0%, #101524 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 
-    0 2px 8px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 #405175,
-    inset 0 -1px 0 #080b14;
+    0 2px 6px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 /* Physical Illuminated LED Indicator */
 .skeuo-led-green {
   background: #22C55E;
-  box-shadow: 
-    0 0 8px #22C55E,
-    0 0 16px rgba(34, 197, 94, 0.7),
-    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6);
 }
 
 .skeuo-led-amber {
   background: #F59E0B;
-  box-shadow: 
-    0 0 8px #F59E0B,
-    0 0 16px rgba(245, 158, 11, 0.7),
-    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6);
 }
 
 .skeuo-led-blue {
   background: #3B82F6;
-  box-shadow: 
-    0 0 8px #3B82F6,
-    0 0 16px rgba(59, 130, 246, 0.7),
-    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6);
 }
 
 /* Smooth Sheen / Specular Accent */

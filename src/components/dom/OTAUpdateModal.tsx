@@ -9,14 +9,14 @@ import {
   Shield, 
   Cpu, 
   HardDrive, 
-  Sparkles, 
   Terminal, 
   CheckCircle2, 
   RefreshCw,
   QrCode,
   Copy,
   Check,
-  Wifi
+  Wifi,
+  Bell
 } from "lucide-react";
 import { useStore } from "@/store/useStore";
 
@@ -49,12 +49,12 @@ export default function OTAUpdateModal() {
   const [copiedLan, setCopiedLan] = useState(false);
   
   const [remoteUpdate, setRemoteUpdate] = useState<UpdateData>({
-    version_code: 67,
-    version_name: "3.7.4",
+    version_code: 85,
+    version_name: "3.9.5",
     download_url: "/FocusDefend.apk",
-    sha256: "ecf46a51aa5adfc13cdf81e8fa95ab828111f78602b09a07ac167bb061e7d384",
-    size_bytes: 96178511,
-    release_notes: "• Animated Sliding Capsule Navigation with native spring translation and icon micro-bounce.\n• Curated FocusDefend Tabs: Today, Study, Analytics, Rewards, Profile.\n• Realtime Supabase Replication for study sprints and focus credits.\n• Runtime Crash Boundary Dossier Logging with complete error stack capture.\n• Universal Android Distribution with Google Play Protect compliance."
+    sha256: "776d2805295cd21f8f0543268ba774f89c39854aa351b412c42d8c1d70138729",
+    size_bytes: 95112728,
+    release_notes: "• FocusDefend v3.9.5 (Build 85): Production release APK with academic-setup type narrowing, web toast accessibility fix, and full CodeRabbit hardening."
   });
 
   // Fetch live update info
@@ -158,42 +158,41 @@ export default function OTAUpdateModal() {
           {/* Hardware Header Bar */}
           <div className="flex items-center justify-between px-6 py-4 border-b border-[#222e47] bg-[#0f1424]">
             <div className="flex items-center gap-3">
-              <div className="w-3 h-3 rounded-full skeuo-led-green animate-pulse" />
+              <div className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="font-bold text-white text-base tracking-wide flex items-center gap-2">
+                  <h3 className="font-semibold text-white text-base flex items-center gap-2">
                     FocusDefend OTA System Hub
                   </h3>
-                  <span className="text-[10px] font-mono uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded-full flex items-center gap-1 font-semibold">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="text-xs font-mono text-emerald-400 tabular-nums">
                     v{remoteUpdate.version_name} (Build {remoteUpdate.version_code})
                   </span>
                 </div>
-                <p className="text-[11px] text-gray-400 font-mono">
-                  Universal Android Distribution • Google Play Protect Compliant • Bulletproof Restriction Engine
+                <p className="text-xs text-slate-400 font-mono">
+                  Universal Android distribution &middot; Play Protect verified
                 </p>
               </div>
             </div>
 
             <button
               onClick={() => setOtaModalOpen(false)}
-              className="w-8 h-8 rounded-full flex items-center justify-center skeuo-btn-secondary text-gray-300 hover:text-white transition-all cursor-pointer"
+              className="w-8 h-8 rounded-lg flex items-center justify-center skeuo-btn-secondary text-slate-300 hover:text-white transition-colors cursor-pointer"
               aria-label="Close dialog"
             >
-              <X size={16} />
+              <X size={16} strokeWidth={1.75} />
             </button>
           </div>
 
           {/* Navigation Sub-bar */}
-          <div className="flex items-center justify-between px-6 pt-4 border-b border-[#182133] text-xs font-semibold">
+          <div className="flex items-center justify-between px-6 pt-4 border-b border-white/10 text-xs font-medium">
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setActiveTab("update")}
                 className={`pb-3 px-3 transition-colors relative cursor-pointer ${
-                  activeTab === "update" ? "text-emerald-400 font-bold" : "text-gray-400 hover:text-gray-200"
+                  activeTab === "update" ? "text-emerald-400 font-semibold" : "text-slate-400 hover:text-slate-200"
                 }`}
               >
-                System Flash &amp; Update
+                System flash &amp; update
                 {activeTab === "update" && (
                   <motion.div layoutId="tab-underline" className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-500 rounded-full" />
                 )}
@@ -201,10 +200,10 @@ export default function OTAUpdateModal() {
               <button
                 onClick={() => setActiveTab("changelog")}
                 className={`pb-3 px-3 transition-colors relative cursor-pointer ${
-                  activeTab === "changelog" ? "text-emerald-400 font-bold" : "text-gray-400 hover:text-gray-200"
+                  activeTab === "changelog" ? "text-emerald-400 font-semibold" : "text-slate-400 hover:text-slate-200"
                 }`}
               >
-                Release Notes (v{remoteUpdate.version_name})
+                Release notes (v{remoteUpdate.version_name})
                 {activeTab === "changelog" && (
                   <motion.div layoutId="tab-underline" className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-500 rounded-full" />
                 )}
@@ -212,10 +211,10 @@ export default function OTAUpdateModal() {
               <button
                 onClick={() => setActiveTab("adb")}
                 className={`pb-3 px-3 transition-colors relative cursor-pointer ${
-                  activeTab === "adb" ? "text-emerald-400 font-bold" : "text-gray-400 hover:text-gray-200"
+                  activeTab === "adb" ? "text-emerald-400 font-semibold" : "text-slate-400 hover:text-slate-200"
                 }`}
               >
-                Direct &amp; LAN Sideload
+                Direct &amp; LAN sideload
                 {activeTab === "adb" && (
                   <motion.div layoutId="tab-underline" className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-500 rounded-full" />
                 )}
@@ -225,11 +224,11 @@ export default function OTAUpdateModal() {
             {/* Test Trigger Button */}
             <button
               onClick={() => triggerOtaNotification()}
-              className="text-[10px] font-mono text-indigo-300 hover:text-white px-2.5 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 flex items-center gap-1 cursor-pointer transition-all hover:bg-indigo-500/20 mb-2"
+              className="text-xs font-mono text-indigo-300 hover:text-white px-2.5 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/25 flex items-center gap-1.5 cursor-pointer transition-colors hover:bg-indigo-500/20 mb-2"
               title="Test triggering the in-app push notification banner"
             >
-              <Sparkles size={11} className="text-indigo-400" />
-              Simulate Push Alert
+              <Bell size={12} strokeWidth={1.75} className="text-indigo-400" />
+              Simulate push alert
             </button>
           </div>
 
@@ -239,79 +238,79 @@ export default function OTAUpdateModal() {
               <div className="space-y-6">
                 {/* Hardware Spec Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div className="skeuo-well p-3.5 rounded-2xl">
-                    <div className="text-[10px] text-gray-400 uppercase tracking-wider font-mono mb-1 flex items-center gap-1">
-                      <Cpu size={12} className="text-indigo-400" /> Channel
+                  <div className="skeuo-well p-3.5 rounded-xl">
+                    <div className="text-xs text-slate-400 font-mono mb-1 flex items-center gap-1.5">
+                      <Cpu size={12} strokeWidth={1.75} className="text-indigo-400" /> Channel
                     </div>
-                    <div className="font-bold text-sm text-white capitalize">{otaChannel}</div>
+                    <div className="font-semibold text-sm text-white capitalize">{otaChannel}</div>
                   </div>
-                  <div className="skeuo-well p-3.5 rounded-2xl">
-                    <div className="text-[10px] text-gray-400 uppercase tracking-wider font-mono mb-1 flex items-center gap-1">
-                      <HardDrive size={12} className="text-emerald-400" /> Package
+                  <div className="skeuo-well p-3.5 rounded-xl">
+                    <div className="text-xs text-slate-400 font-mono mb-1 flex items-center gap-1.5">
+                      <HardDrive size={12} strokeWidth={1.75} className="text-emerald-400" /> Package
                     </div>
-                    <div className="font-bold text-sm text-white">{fileSizeMb} MB</div>
+                    <div className="font-semibold text-sm text-white tabular-nums">{fileSizeMb} MB</div>
                   </div>
-                  <div className="skeuo-well p-3.5 rounded-2xl">
-                    <div className="text-[10px] text-gray-400 uppercase tracking-wider font-mono mb-1 flex items-center gap-1">
-                      <ShieldCheck size={12} className="text-blue-400" /> Current
+                  <div className="skeuo-well p-3.5 rounded-xl">
+                    <div className="text-xs text-slate-400 font-mono mb-1 flex items-center gap-1.5">
+                      <ShieldCheck size={12} strokeWidth={1.75} className="text-blue-400" /> Current
                     </div>
-                    <div className="font-bold text-sm text-gray-300">v3.6.7</div>
+                    <div className="font-semibold text-sm text-slate-300">Unknown</div>
                   </div>
-                  <div className="skeuo-well p-3.5 rounded-2xl border-emerald-500/30">
-                    <div className="text-[10px] text-emerald-400 uppercase tracking-wider font-mono mb-1 flex items-center gap-1">
-                      <Sparkles size={12} className="text-emerald-400" /> Target
+                  <div className="skeuo-well p-3.5 rounded-xl border-emerald-500/30">
+                    <div className="text-xs text-emerald-400 font-mono mb-1 flex items-center gap-1.5">
+                      <CheckCircle2 size={12} strokeWidth={1.75} className="text-emerald-400" /> Target
                     </div>
-                    <div className="font-bold text-sm text-emerald-300">v{remoteUpdate.version_name}-PROD</div>
+                    <div className="font-semibold text-sm text-emerald-300 tabular-nums">v{remoteUpdate.version_name}</div>
                   </div>
                 </div>
 
                 {/* Release Channel Toggle */}
-                <div className="flex items-center justify-between p-3.5 rounded-2xl skeuo-well">
+                <div className="flex items-center justify-between p-3.5 rounded-xl skeuo-well">
                   <div>
-                    <div className="text-xs font-bold text-white">Distribution Channel</div>
-                    <div className="text-[11px] text-gray-400">Select stability profile for OTA delivery</div>
+                    <div className="text-xs font-semibold text-white">Distribution channel</div>
+                    <div className="text-xs text-slate-400">Select stability profile for OTA delivery</div>
                   </div>
-                  <div className="flex items-center gap-1 bg-[#04060d] p-1 rounded-full border border-[#222e47]">
+                  <div className="flex items-center gap-1 bg-[#04060d] p-1 rounded-lg border border-white/10">
                     <button
                       onClick={() => setOtaChannel("stable")}
-                      className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
+                      className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                         otaChannel === "stable" 
-                          ? "bg-indigo-600 text-white shadow-[0_2px_8px_rgba(79,70,229,0.5)]" 
-                          : "text-gray-400 hover:text-white"
+                          ? "bg-indigo-600 text-white" 
+                          : "text-slate-400 hover:text-white"
                       }`}
                     >
-                      Stable (Recommended)
+                      Stable
                     </button>
                     <button
                       onClick={() => setOtaChannel("canary")}
-                      className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
+                      className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                         otaChannel === "canary" 
-                          ? "bg-purple-600 text-white shadow-[0_2px_8px_rgba(147,51,234,0.5)]" 
-                          : "text-gray-400 hover:text-white"
+                          ? "bg-indigo-600 text-white" 
+                          : "text-slate-400 hover:text-white"
                       }`}
                     >
-                      Fast Ring Preview
+                      Preview
                     </button>
                   </div>
                 </div>
 
                 {/* Main Action / Progress Console */}
-                <div className="p-6 rounded-2xl skeuo-well space-y-4">
+                <div className="p-6 rounded-xl skeuo-well space-y-4">
                   {downloadStep === "idle" && (
                     <div className="text-center py-4">
-                      <div className="w-14 h-14 rounded-full mx-auto skeuo-btn-secondary flex items-center justify-center mb-3">
-                        <DownloadCloud size={28} className="text-emerald-400" />
+                      <div className="w-12 h-12 rounded-xl mx-auto skeuo-btn-secondary flex items-center justify-center mb-3">
+                        <DownloadCloud size={24} strokeWidth={1.75} className="text-emerald-400" />
                       </div>
-                      <h4 className="text-lg font-bold text-white mb-1">FocusDefend v{remoteUpdate.version_name} Core Ready for Installation</h4>
-                      <p className="text-xs text-gray-400 max-w-md mx-auto mb-6">
-                        100% Google Play Protect Compliant. Un-bypassable touch overlay blocking and seamless Compose challenge gate.
+                      <h4 className="text-base font-semibold text-white mb-1">FocusDefend v{remoteUpdate.version_name} ready for installation</h4>
+                      <p className="text-xs text-slate-400 max-w-md mx-auto mb-6">
+                        Play Protect compliant package with on-device app interception and curriculum challenge gate.
                       </p>
                       <button
                         onClick={handleStartOta}
-                        className="skeuo-btn-emerald px-8 py-3.5 rounded-full font-bold text-sm text-white inline-flex items-center gap-2 cursor-pointer shadow-lg hover:scale-105 active:scale-95 transition-all"
+                        className="skeuo-btn-emerald px-6 py-3 rounded-xl font-medium text-sm text-white inline-flex items-center gap-2 cursor-pointer"
                       >
-                        <DownloadCloud size={18} />
-                        Flash OTA Hotfix ({fileSizeMb} MB)
+                        <DownloadCloud size={17} strokeWidth={1.75} />
+                        Download APK ({fileSizeMb} MB)
                       </button>
                     </div>
                   )}

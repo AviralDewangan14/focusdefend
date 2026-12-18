@@ -29,13 +29,21 @@ export default function MobileScreensShowcase() {
   const [activeTab, setActiveTab] = useState<MobileScreen | "all">("all");
 
   return (
-    <div className="min-h-screen bg-[#04060e] text-white p-6 md:p-12 font-sans selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-[var(--surface-canvas)] text-[var(--ink-primary)] p-6 md:p-12 font-sans">
       {/* Header */}
       <div className="max-w-7xl mx-auto text-center mb-12">
-        <h1 className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] mb-3 text-white text-balance">
+        <div className="mb-6 flex justify-center">
+          <Link
+            href="/"
+            className="tactile-press inline-flex items-center gap-2 text-sm font-medium text-[var(--accent-cobalt)] hover:underline"
+          >
+            &larr; Return to FocusDefend
+          </Link>
+        </div>
+        <h1 className="font-display text-3xl md:text-5xl font-semibold tracking-[-0.03em] mb-3 text-[var(--ink-primary)] text-balance">
           Native mobile application screens
         </h1>
-        <p className="text-sm md:text-base text-slate-400 max-w-2xl mx-auto">
+        <p className="text-sm md:text-base text-[var(--ink-secondary)] max-w-2xl mx-auto">
           Tactile interfaces for the student and parent experience: home dashboard, distraction interception, adaptive quizzes, and progress analytics.
         </p>
 

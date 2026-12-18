@@ -163,6 +163,20 @@
   }
 }
 
+/* Apple-grade tactile pointer-down response & reduced-transparency fallback */
+.tactile-press {
+  transition: transform 100ms ease-out, background-color 150ms ease, border-color 150ms ease;
+}
+.tactile-press:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .frosted-nav {
+    background-color: var(--surface-canvas) !important;
+    backdrop-filter: none !important;
+  }
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

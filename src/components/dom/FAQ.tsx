@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 
 const faqs = [
@@ -61,30 +62,42 @@ export default function FAQ() {
                 onClick={() => setOpenIndex(isOpen ? null : index)}
                 aria-expanded={isOpen}
                 aria-controls={`faq-answer-${index}`}
-                className="w-full text-left py-5 flex items-center justify-between gap-6 cursor-pointer group"
+                className="tactile-press w-full min-h-[56px] text-left py-4 flex items-center justify-between gap-6 cursor-pointer group"
               >
                 <span className="font-medium text-[var(--ink-primary)] text-base sm:text-lg group-hover:text-[var(--accent-cobalt)] transition-colors">
                   {faq.question}
                 </span>
 
-                <ChevronDown
-                  size={18}
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                  className={`text-[var(--ink-muted)] shrink-0 transition-transform duration-200 ${
-                    isOpen ? "rotate-180 text-[var(--accent-cobalt)]" : ""
-                  }`}
-                />
+                <motion.span
+                  animate={{ rotate: isOpen ? 180 : 0 }}
+                  transition={{ type: "spring", bounce: 0, duration: 0.3 }}
+                  className="shrink-0"
+                >
+                  <ChevronDown
+                    size={18}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                    className={isOpen ? "text-[var(--accent-cobalt)]" : "text-[var(--ink-muted)]"}
+                  />
+                </motion.span>
               </button>
 
-              {isOpen && (
-                <div
-                  id={`faq-answer-${index}`}
-                  className="pb-5 pr-8 text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed max-w-3xl"
-                >
-                  {faq.answer}
-                </div>
-              )}
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    id={`faq-answer-${index}`}
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ type: "spring", bounce: 0, duration: 0.3 }}
+                    className="overflow-hidden"
+                  >
+                    <p className="pb-5 pr-8 text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed max-w-3xl">
+                      {faq.answer}
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           );
         })}

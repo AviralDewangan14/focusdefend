@@ -8,32 +8,32 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-[#070b14] text-slate-100 py-16 px-6 sm:px-10 selection:bg-sky-500/30">
+    <div className="min-h-screen bg-[var(--surface-canvas)] text-[var(--ink-primary)] py-16 px-6 sm:px-10">
       <div className="max-w-3xl mx-auto">
         {/* Back navigation */}
         <div className="mb-10">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-sky-400 hover:text-sky-300 transition-colors"
+            className="tactile-press inline-flex items-center gap-2 text-sm font-medium text-[var(--accent-cobalt)] hover:underline"
           >
             &larr; Return to FocusDefend
           </Link>
         </div>
 
         {/* Header */}
-        <div className="border-b border-white/10 pb-8 mb-10">
-          <h1 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-white mb-4">
+        <div className="border-b border-[var(--hairline)] pb-8 mb-10">
+          <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[var(--ink-primary)] mb-4">
             Terms of Service
           </h1>
-          <p className="text-slate-400 text-sm">
+          <p className="text-[var(--ink-muted)] text-sm">
             Last updated: November 3, 2026 &middot; Effective immediately
           </p>
         </div>
 
         {/* Content sections */}
-        <div className="space-y-10 text-slate-300 text-base leading-relaxed max-w-[70ch]">
+        <div className="space-y-10 text-[var(--ink-secondary)] text-base leading-relaxed max-w-[70ch]">
           <section>
-            <h2 className="text-xl font-bold text-white mb-3">1. Acceptance of Terms</h2>
+            <h2 className="font-display text-xl font-semibold text-[var(--ink-primary)] mb-3">1. Acceptance of Terms</h2>
             <p>
               By downloading, installing, accessing, or using the FocusDefend application, website, or associated services (collectively, the &ldquo;Service&rdquo;), you agree to be bound by these Terms of Service (&ldquo;Terms&rdquo;). If you are creating an account on behalf of a minor child, you represent and warrant that you are their parent or legal guardian and agree to these Terms on their behalf.
             </p>

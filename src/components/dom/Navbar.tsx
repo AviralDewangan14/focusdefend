@@ -21,11 +21,17 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[var(--hairline)] bg-[var(--surface-canvas)]/95 transition-colors duration-200">
+    <header
+      className={`frosted-nav sticky top-0 z-50 w-full border-b transition-colors duration-200 backdrop-blur-xl ${
+        scrolled
+          ? "border-[var(--hairline)] bg-[var(--surface-canvas)]/82"
+          : "border-transparent bg-[var(--surface-canvas)]/65"
+      }`}
+    >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
         <Link
           href="/"
-          className="flex items-center gap-2.5 font-display font-semibold text-lg tracking-[-0.02em] text-[var(--ink-primary)] shrink-0"
+          className="tactile-press flex items-center gap-2.5 font-display font-semibold text-lg tracking-[-0.02em] text-[var(--ink-primary)] shrink-0"
         >
           <div className="w-8 h-8 rounded-lg overflow-hidden border border-[var(--hairline)] bg-[var(--surface-elevated)]">
             <img
@@ -43,25 +49,26 @@ export default function Navbar() {
           aria-label="Primary navigation"
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[var(--ink-secondary)]"
         >
-          <a href="#how-it-works" className="hover:text-[var(--ink-primary)] transition-colors">
+          <a href="/#how-it-works" className="hover:text-[var(--ink-primary)] transition-colors">
             System
           </a>
           <Link href="/screens" className="hover:text-[var(--ink-primary)] transition-colors">
             Screens
           </Link>
-          <a href="#pricing" className="hover:text-[var(--ink-primary)] transition-colors">
+          <a href="/#pricing" className="hover:text-[var(--ink-primary)] transition-colors">
             Pricing
           </a>
-          <a href="#faq" className="hover:text-[var(--ink-primary)] transition-colors">
+          <a href="/#faq" className="hover:text-[var(--ink-primary)] transition-colors">
             FAQ
           </a>
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-2.5">
           <button
+            type="button"
             onClick={() => setOtaModalOpen(true)}
             aria-label="Open FocusDefend OTA System Update Center"
-            className={`px-3 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-2 cursor-pointer transition-colors ${
+            className={`tactile-press min-h-[36px] px-3 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-2 cursor-pointer ${
               hasOtaNotification
                 ? "border-[var(--accent-emerald)]/40 bg-[var(--accent-emerald)]/10 text-[var(--accent-emerald)]"
                 : "border-[var(--hairline)] bg-[var(--surface-elevated)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -76,8 +83,9 @@ export default function Navbar() {
 
           {mounted && (
             <button
+              type="button"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="w-9 h-9 rounded-lg border border-[var(--hairline)] bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
+              className="tactile-press w-9 h-9 rounded-lg border border-[var(--hairline)] bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
               aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
             >
               {theme === "dark" ? (
@@ -91,9 +99,7 @@ export default function Navbar() {
           <a
             href="/FocusDefend.apk"
             download="FocusDefend.apk"
-            className={`px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-white bg-[var(--accent-cobalt)] hover:bg-[var(--accent-cobalt-hover)] inline-flex items-center gap-2 shrink-0 transition-colors ${
-              scrolled ? "ring-1 ring-[var(--accent-cobalt)]/30" : ""
-            }`}
+            className="tactile-press min-h-[36px] px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-white bg-[var(--accent-cobalt)] hover:bg-[var(--accent-cobalt-hover)] inline-flex items-center gap-2 shrink-0"
           >
             <Download size={14} className="shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">Download APK</span>

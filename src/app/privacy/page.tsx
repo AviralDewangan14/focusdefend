@@ -8,32 +8,32 @@ export const metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-[#070b14] text-slate-100 py-16 px-6 sm:px-10 selection:bg-emerald-500/30">
+    <div className="min-h-screen bg-[var(--surface-canvas)] text-[var(--ink-primary)] py-16 px-6 sm:px-10">
       <div className="max-w-3xl mx-auto">
         {/* Back navigation */}
         <div className="mb-10">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors"
+            className="tactile-press inline-flex items-center gap-2 text-sm font-medium text-[var(--accent-cobalt)] hover:underline"
           >
             &larr; Return to FocusDefend
           </Link>
         </div>
 
         {/* Header */}
-        <div className="border-b border-white/10 pb-8 mb-10">
-          <h1 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-white mb-4">
+        <div className="border-b border-[var(--hairline)] pb-8 mb-10">
+          <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[var(--ink-primary)] mb-4">
             Privacy Policy
           </h1>
-          <p className="text-slate-400 text-sm">
+          <p className="text-[var(--ink-muted)] text-sm">
             Last updated: November 3, 2026 &middot; COPPA &amp; Student Data Safeguards
           </p>
         </div>
 
         {/* Content sections */}
-        <div className="space-y-10 text-slate-300 text-base leading-relaxed max-w-[70ch]">
+        <div className="space-y-10 text-[var(--ink-secondary)] text-base leading-relaxed max-w-[70ch]">
           <section>
-            <h2 className="text-xl font-bold text-white mb-3">1. Our Commitment to Student & Child Privacy</h2>
+            <h2 className="font-display text-xl font-semibold text-[var(--ink-primary)] mb-3">1. Our Commitment to Student &amp; Child Privacy</h2>
             <p>
               FocusDefend is dedicated to protecting the privacy and digital wellbeing of students and families. We adhere strictly to the <strong>Children&rsquo;s Online Privacy Protection Act (COPPA)</strong>, the <strong>Family Educational Rights and Privacy Act (FERPA)</strong>, and global educational data privacy standards. We do not sell personal data, display behavioral advertisements, or profile students for commercial monetization.
             </p>
